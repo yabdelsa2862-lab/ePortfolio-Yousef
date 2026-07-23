@@ -20,3 +20,7 @@ Hammer Hacks 2024 – Developed a game in 24 hours and won the competition
 
 📄 Resume
 My resume is available in this repository as a PDF.
+
+
+Here is a link to it:
+https://eportfolio-yousef.me/
