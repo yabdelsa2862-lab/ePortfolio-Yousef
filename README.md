@@ -1,6 +1,7 @@
 # Yousef Abdelsalam &mdash; Software Engineering ePortfolio
 
 > **Software Engineering Student** &middot; University of Guelph ('28)  
+> 🌐 **Live Website:** [https://eportfolio-yousef.me/](https://eportfolio-yousef.me/)
 
 Welcome to my personal developer ePortfolio. This repository hosts my personal site showcasing my software projects, native iOS applications, reinforcement learning models, game engines, autonomous robotics code, and photography.
 
@@ -29,8 +30,8 @@ Welcome to my personal developer ePortfolio. This repository hosts my personal s
 
 ## 📄 Resume & Credentials
 
-My full resume is available in this repository as [`Yousef Resume .pdf`](./Yousef%20Resume%20.pdf) and viewable interactively on the live site at [`html.html`](./html.html).
+My full resume is available in this repository as [`Yousef Resume .pdf`](./Yousef%20Resume%20.pdf) and viewable interactively on the live site at [`https://eportfolio-yousef.me/html.html`](https://eportfolio-yousef.me/html.html).
 
 ---
 
-&copy; 2026 Yousef Abdelsalam &middot; Software Engineering @ University of Guelph
+&copy; 2026 Yousef Abdelsalam
