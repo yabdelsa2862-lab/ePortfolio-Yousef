@@ -3,159 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pong Game</title>
+    <title>Pong Arcade | Yousef Abdelsalam</title>
+    <meta name="description" content="In-browser retro Pong arcade game built with HTML5 canvas and JavaScript by Yousef Abdelsalam.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
-        body {
-            margin: 0;
-            background-color: #2F373F;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        canvas {
-            border: 1px solid #fff;
-        }
-        .back-button {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background-color: #ff4b5c;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .back-button:hover {
-            background-color: #e03e4f;
+        #pong-canvas {
+            background: #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            max-width: 100%;
+            height: auto;
+            display: block;
         }
     </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen">
 
-<button class="back-button" onclick="window.location.href='./Project.html'">Back</button>
-<canvas id="pong" width="800" height="600"></canvas>
+    <div class="ambient-bg"></div>
+    <div class="grid-pattern"></div>
 
-<script>
-// Get the canvas and 2d context
-const canvas = document.getElementById('pong');
-const ctx = canvas.getContext('2d');
+    <!-- Navigation Header -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="./Project.html" class="nav-brand text-sm flex items-center gap-2">
+                <i class="fas fa-arrow-left text-xs text-blue-400"></i>
+                <span>Back to Projects</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <span class="tag tag-blue font-mono">HTML5 Canvas Engine</span>
+            </div>
+        </nav>
+    </header>
 
-// Define the paddle and ball properties
-const paddleWidth = 10, paddleHeight = 100, ballRadius = 10;
-let playerY = (canvas.height - paddleHeight) / 2;
-let opponentY = (canvas.height - paddleHeight) / 2;
-let ballX = canvas.width / 2;
-let ballY = canvas.height / 2;
-let ballSpeedX = 5 * (Math.random() < 0.5 ? 1 : -1);
-let ballSpeedY = 5 * (Math.random() < 0.5 ? 1 : -1);
-let playerSpeed = 0;
-let opponentSpeed = 4;
-let playerScore = 0;
-let opponentScore = 0;
+    <!-- Main Game Section -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pt-28 pb-12">
+        <div class="max-w-3xl w-full flex flex-col items-center">
+            
+            <!-- Controls / Header bar -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-4 mb-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-gamepad text-blue-400"></i> Pong Arcade
+                    </h1>
+                    <p class="text-xs text-slate-400 font-mono">Controls: Mouse movement or Arrow Up/Down &middot; First to 7 wins</p>
+                </div>
 
-// Draw the paddles and ball
-function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                <div class="flex items-center gap-2">
+                    <button id="btn-restart" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-rotate-right"></i> Restart
+                    </button>
+                    <select id="select-difficulty" class="bg-[#0e131f] border border-white/10 text-xs text-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+                        <option value="easy">AI: Casual</option>
+                        <option value="medium" selected>AI: Standard</option>
+                        <option value="hard">AI: Expert</option>
+                    </select>
+                </div>
+            </div>
 
-    // Draw the player's paddle
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, playerY, paddleWidth, paddleHeight);
+            <!-- Canvas -->
+            <canvas id="pong-canvas" width="800" height="500"></canvas>
 
-    // Draw the opponent's paddle
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(canvas.width - paddleWidth, opponentY, paddleWidth, paddleHeight);
+            <!-- Instructions -->
+            <div class="w-full mt-4 p-4 rounded-lg bg-white/[0.02] border border-white/[0.06] text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span>Move your mouse over the canvas to control the left paddle.</span>
+                <span class="font-mono text-blue-400">JavaScript DOM &middot; 60 FPS Loop</span>
+            </div>
 
-    // Draw the ball
-    ctx.beginPath();
-    ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
-    ctx.fillStyle = '#fff';
-    ctx.fill();
-    ctx.closePath();
+        </div>
+    </main>
 
-    // Draw the scores
-    ctx.font = '30px Arial';
-    ctx.fillText(playerScore, canvas.width / 4, 50);
-    ctx.fillText(opponentScore, 3 * canvas.width / 4, 50);
-}
+    <script>
+        const canvas = document.getElementById('pong-canvas');
+        const ctx = canvas.getContext('2d');
+        const restartBtn = document.getElementById('btn-restart');
+        const difficultySelect = document.getElementById('select-difficulty');
 
-// Update the game logic (paddle movement, ball movement, collisions)
-function update() {
-    // Update player paddle position
-    playerY += playerSpeed;
-    if (playerY < 0) playerY = 0;
-    if (playerY + paddleHeight > canvas.height) playerY = canvas.height - paddleHeight;
+        const paddleWidth = 12;
+        const paddleHeight = 85;
+        const ballRadius = 8;
 
-    // Update opponent paddle position (AI)
-    if (ballY < opponentY + paddleHeight / 2) opponentY -= opponentSpeed;
-    if (ballY > opponentY + paddleHeight / 2) opponentY += opponentSpeed;
-    if (opponentY < 0) opponentY = 0;
-    if (opponentY + paddleHeight > canvas.height) opponentY = canvas.height - paddleHeight;
+        let playerY = (canvas.height - paddleHeight) / 2;
+        let aiY = (canvas.height - paddleHeight) / 2;
+        let ballX = canvas.width / 2;
+        let ballY = canvas.height / 2;
+        let ballSpeedX = 6;
+        let ballSpeedY = 4;
+        let playerScore = 0;
+        let aiScore = 0;
+        let aiSpeed = 4.2;
 
-    // Update ball position
-    ballX += ballSpeedX;
-    ballY += ballSpeedY;
+        function setDifficulty(level) {
+            if (level === 'easy') aiSpeed = 3.2;
+            else if (level === 'medium') aiSpeed = 4.6;
+            else if (level === 'hard') aiSpeed = 6.2;
+        }
 
-    // Ball collision with top and bottom
-    if (ballY - ballRadius < 0 || ballY + ballRadius > canvas.height) ballSpeedY = -ballSpeedY;
+        difficultySelect.addEventListener('change', (e) => setDifficulty(e.target.value));
 
-    // Ball collision with paddles
-    if (ballX - ballRadius < paddleWidth && ballY > playerY && ballY < playerY + paddleHeight) {
-        ballSpeedX = -ballSpeedX;
-    }
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const scaleY = canvas.height / rect.height;
+            const mouseY = (e.clientY - rect.top) * scaleY;
+            playerY = mouseY - paddleHeight / 2;
+            if (playerY < 0) playerY = 0;
+            if (playerY > canvas.height - paddleHeight) playerY = canvas.height - paddleHeight;
+        });
 
-    if (ballX + ballRadius > canvas.width - paddleWidth && ballY > opponentY && ballY < opponentY + paddleHeight) {
-        ballSpeedX = -ballSpeedX;
-    }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+                playerY = Math.max(0, playerY - 30);
+            } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+                playerY = Math.min(canvas.height - paddleHeight, playerY + 30);
+            }
+        });
 
-    // Ball out of bounds (score update)
-    if (ballX - ballRadius < 0) {
-        opponentScore++;
-        resetBall();
-    }
+        function resetBall(direction = 1) {
+            ballX = canvas.width / 2;
+            ballY = canvas.height / 2;
+            ballSpeedX = 6 * direction;
+            ballSpeedY = (Math.random() * 6 - 3);
+        }
 
-    if (ballX + ballRadius > canvas.width) {
-        playerScore++;
-        resetBall();
-    }
-}
+        function restartGame() {
+            playerScore = 0;
+            aiScore = 0;
+            playerY = (canvas.height - paddleHeight) / 2;
+            aiY = (canvas.height - paddleHeight) / 2;
+            resetBall();
+        }
 
-// Reset the ball to the center
-function resetBall() {
-    ballX = canvas.width / 2;
-    ballY = canvas.height / 2;
-    ballSpeedX = 5 * (Math.random() < 0.5 ? 1 : -1);
-    ballSpeedY = 5 * (Math.random() < 0.5 ? 1 : -1);
-}
+        restartBtn.addEventListener('click', restartGame);
 
-// Handle user input for player paddle
-function keyDownHandler(event) {
-    if (event.key == "ArrowUp") playerSpeed = -8;
-    else if (event.key == "ArrowDown") playerSpeed = 8;
-}
+        function update() {
+            // Ball movement
+            ballX += ballSpeedX;
+            ballY += ballSpeedY;
 
-function keyUpHandler(event) {
-    if (event.key == "ArrowUp" || event.key == "ArrowDown") playerSpeed = 0;
-}
+            // Top/Bottom wall bounce
+            if (ballY - ballRadius < 0) {
+                ballY = ballRadius;
+                ballSpeedY = -ballSpeedY;
+            } else if (ballY + ballRadius > canvas.height) {
+                ballY = canvas.height - ballRadius;
+                ballSpeedY = -ballSpeedY;
+            }
 
-// Listen for player input
-document.addEventListener('keydown', keyDownHandler, false);
-document.addEventListener('keyup', keyUpHandler, false);
+            // AI Paddle Tracking
+            const aiCenter = aiY + paddleHeight / 2;
+            if (aiCenter < ballY - 12) {
+                aiY += aiSpeed;
+            } else if (aiCenter > ballY + 12) {
+                aiY -= aiSpeed;
+            }
+            if (aiY < 0) aiY = 0;
+            if (aiY > canvas.height - paddleHeight) aiY = canvas.height - paddleHeight;
 
-// Game loop (draw and update)
-function gameLoop() {
-    draw();
-    update();
-    requestAnimationFrame(gameLoop);
-}
+            // Player Paddle Collision
+            if (ballX - ballRadius <= paddleWidth + 15 && ballX + ballRadius >= 15) {
+                if (ballY >= playerY && ballY <= playerY + paddleHeight) {
+                    ballSpeedX = Math.abs(ballSpeedX) * 1.05;
+                    const deltaY = ballY - (playerY + paddleHeight / 2);
+                    ballSpeedY = deltaY * 0.22;
+                    ballX = paddleWidth + 15 + ballRadius;
+                }
+            }
 
-// Start the game loop
-gameLoop();
-</script>
+            // AI Paddle Collision
+            const aiPaddleX = canvas.width - paddleWidth - 15;
+            if (ballX + ballRadius >= aiPaddleX && ballX - ballRadius <= aiPaddleX + paddleWidth) {
+                if (ballY >= aiY && ballY <= aiY + paddleHeight) {
+                    ballSpeedX = -Math.abs(ballSpeedX) * 1.05;
+                    const deltaY = ballY - (aiY + paddleHeight / 2);
+                    ballSpeedY = deltaY * 0.22;
+                    ballX = aiPaddleX - ballRadius;
+                }
+            }
 
+            // Scoring
+            if (ballX < 0) {
+                aiScore++;
+                resetBall(1);
+            } else if (ballX > canvas.width) {
+                playerScore++;
+                resetBall(-1);
+            }
+        }
+
+        function draw() {
+            // Clear canvas
+            ctx.fillStyle = '#07090e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Center Net
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Scores
+            ctx.font = '600 42px "JetBrains Mono", monospace';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.fillText(playerScore, canvas.width / 4, 60);
+            ctx.fillText(aiScore, (3 * canvas.width) / 4, 60);
+
+            // Labels
+            ctx.font = '500 12px "Inter", sans-serif';
+            ctx.fillStyle = '#60a5fa';
+            ctx.fillText('YOU', canvas.width / 4, 85);
+            ctx.fillStyle = '#f87171';
+            ctx.fillText('AI', (3 * canvas.width) / 4, 85);
+
+            // Player Paddle
+            ctx.fillStyle = '#3b82f6';
+            ctx.beginPath();
+            ctx.roundRect(15, playerY, paddleWidth, paddleHeight, 4);
+            ctx.fill();
+
+            // AI Paddle
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(canvas.width - paddleWidth - 15, aiY, paddleWidth, paddleHeight, 4);
+            ctx.fill();
+
+            // Ball
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        gameLoop();
+    </script>
 </body>
 </html>

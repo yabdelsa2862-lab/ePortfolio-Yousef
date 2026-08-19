@@ -3,230 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume | Yousef Abdelsalam</title>
+    <title>Resume | Yousef Abdelsalam · Software Engineering</title>
+    <meta name="description" content="Resume and academic credentials of Yousef Abdelsalam, Software Engineering student at the University of Guelph.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050b18;
-            color: #fff;
-            overflow-x: hidden;
-        }
-        body::before {
-            content: '';
-            position: fixed; inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255%2C255%2C255%2C0.055)'/%3E%3C/svg%3E");
-            background-size: 36px 36px;
-            pointer-events: none; z-index: 0;
-            will-change: auto;
-        }
-        body::after {
-            content: '';
-            position: fixed; inset: 0;
-            background:
-                radial-gradient(ellipse 60% 50% at 20% 50%, rgba(34,197,94,0.05) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 40% at 80% 30%, rgba(59,130,246,0.06) 0%, transparent 60%);
-            pointer-events: none; z-index: 0;
-        }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        .nav-glass {
-            background: rgba(5,11,24,0.85);
-            border: 1px solid rgba(255,255,255,0.08);
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-        }
-        .glass-card {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .grad-text {
-            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            transition: all 0.3s;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.45); }
-        .btn-green {
-            background: rgba(34,197,94,0.15);
-            border: 1px solid rgba(34,197,94,0.3);
-            color: #86efac;
-            transition: all 0.3s;
-        }
-        .btn-green:hover { background: rgba(34,197,94,0.25); transform: translateY(-2px); }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(32px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .anim-1 { animation: fadeUp 0.8s ease-out 0.1s both; }
-        .anim-2 { animation: fadeUp 0.8s ease-out 0.3s both; }
-        .anim-3 { animation: fadeUp 0.8s ease-out 0.5s both; }
-        .anim-4 { animation: fadeUp 0.8s ease-out 0.7s both; }
-        .reveal {
-            opacity: 0; transform: translateY(28px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-            will-change: opacity, transform;
-        }
-        .reveal.visible { opacity: 1; transform: none; will-change: auto; }
-        .nav-active { color: #60a5fa !important; }
-        .blurred { position: relative; display: inline-block; cursor: pointer; }
-        .blurred::after {
-            content: "Copied!"; position: absolute; inset: 0;
-            background: rgba(0,0,0,0.85); color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 6px; opacity: 0; transition: opacity 0.4s; z-index: 10;
-        }
-        .blurred.copied::after { opacity: 1; }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #050b18; }
-        ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.4); border-radius: 3px; }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem; letter-spacing: 0.15em;
-            text-transform: uppercase; color: #60a5fa;
-        }
-        .glow-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(96,165,250,0.5), transparent); }
-        /* PDF embed container */
-        .pdf-frame {
-            width: 100%; height: 80vh;
-            min-height: 500px;
-            border: none;
-            border-radius: 10px;
-            background: #fff;
-        }
-        /* Tech badge */
-        .tech-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            padding: 3px 10px;
-            border-radius: 9999px;
-            background: rgba(34,197,94,0.1);
-            border: 1px solid rgba(34,197,94,0.22);
-            color: #86efac;
-        }
-    </style>
 </head>
-<body class="relative min-h-screen flex flex-col">
+<body>
 
-    <!-- NAV -->
-    <nav class="fixed w-full top-0 left-0 z-50 px-4 pt-4 pb-2">
-        <div class="max-w-5xl mx-auto nav-glass rounded-2xl px-6 py-3 flex items-center justify-between">
-            <a href="./index.html" class="mono text-lg font-bold grad-text">&lt;YA/&gt;</a>
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white transition">
+    <div class="ambient-bg"></div>
+    <div class="grid-pattern"></div>
+
+    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="./index.html" class="nav-brand">
+                <span class="text-blue-400">&lt;YA/&gt;</span>
+                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
+            </a>
+
+            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <ul class="hidden md:flex gap-7 items-center">
-                <li><a href="./index.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Photography</a></li>
+
+            <ul class="hidden md:flex nav-links">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a href="./about.html">About</a></li>
+                <li class="nav-item"><a href="./Project.html">Projects</a></li>
+                <li class="nav-item"><a href="./html.html" class="active">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html">Photography</a></li>
             </ul>
-            <div class="hidden md:flex gap-4">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="text-white/50 hover:text-white transition text-lg"><i class="fab fa-github"></i></a>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
+                    <i class="fab fa-github"></i>
+                </a>
             </div>
-        </div>
-        <div id="nav-mobile" class="hidden md:hidden mt-2 max-w-5xl mx-auto nav-glass rounded-xl p-4">
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
             <ul class="flex flex-col gap-1">
-                <li><a href="./index.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Photography</a></li>
+                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
+                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
+                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
+                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
+                <li class="pt-2 border-t border-white/10 mt-1">
+                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
+                        <i class="fab fa-github"></i> GitHub Profile
+                    </a>
+                </li>
             </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- HEADER -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pt-36 pb-10">
-        <p class="section-label mb-4 anim-1">// My Resume</p>
-        <h1 class="text-5xl md:text-6xl font-black mb-4 anim-2">
-            <span class="grad-text">Resume</span>
-        </h1>
-        <p class="text-white/55 text-lg max-w-xl anim-3">
-            A snapshot of my skills, education, and project experience. View below or download a copy.
-        </p>
-    </section>
-
-    <!-- INFO + DOWNLOAD -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-10">
-        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between anim-4">
-            <!-- Quick info badges -->
-            <div class="flex flex-wrap gap-2">
-                <span class="tech-badge"><i class="fas fa-graduation-cap mr-1"></i> CS &amp; Software Development</span>
-                <span class="tech-badge"><i class="fas fa-map-marker-alt mr-1"></i> Hamilton, ON</span>
-                <span class="tech-badge"><i class="fas fa-code mr-1"></i> Python · Swift · JS · C#</span>
+    <!-- ════════════════════════════════ HEADER & ACTIONS ════════════════════════════════ -->
+    <main class="relative z-10 flex-1">
+        <section class="max-w-4xl mx-auto px-6 pt-36 pb-8">
+            <div class="mb-3">
+                <span class="section-tag">// Curriculum Vitae</span>
             </div>
-            <!-- Download button -->
-            <a href="Yousef Resume .pdf" download
-               class="btn-green px-6 py-2.5 rounded-xl font-semibold text-sm inline-flex items-center gap-2 flex-shrink-0">
-                <i class="fas fa-download"></i> Download PDF
-            </a>
-        </div>
-    </section>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+                Resume &amp; Credentials
+            </h1>
+            <p class="text-slate-400 text-base max-w-2xl mb-8">
+                An overview of my academic foundation, software engineering achievements, hackathon awards, and technical competencies.
+            </p>
 
-    <!-- PDF EMBED -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-24 reveal">
-        <div class="glow-line mb-8"></div>
-        <div class="glass-card rounded-2xl overflow-hidden p-2">
-            <iframe src="Yousef Resume .pdf" class="pdf-frame" title="Yousef Abdelsalam Resume">
-                <p class="p-8 text-white/60 text-center">
-                    Your browser can't display the PDF inline.
-                    <a href="Yousef Resume .pdf" download class="text-blue-400 underline ml-1">Download it here</a>.
-                </p>
-            </iframe>
-        </div>
-        <!-- Fallback download for mobile -->
-        <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <p class="text-white/40 text-sm text-center">Can't see the PDF?</p>
-            <a href="Yousef Resume .pdf" download
-               class="btn-primary text-white px-6 py-2.5 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
-                <i class="fas fa-download"></i> Download Resume
-            </a>
-            <a href="./Project.html"
-               class="text-white/50 hover:text-white text-sm transition inline-flex items-center gap-2">
-                <i class="fas fa-code"></i> View My Projects
-            </a>
-        </div>
-    </section>
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap gap-3 items-center justify-between p-4 card mb-10">
+                <div class="flex items-center gap-2 text-sm text-slate-300">
+                    <i class="fas fa-file-pdf text-red-400 text-lg"></i>
+                    <span class="font-medium text-white">Yousef Resume.pdf</span>
+                    <span class="text-xs text-slate-500 font-mono">(182 KB)</span>
+                </div>
+                <div class="flex gap-2">
+                    <a href="Yousef Resume .pdf" download class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Yousef Resume PDF')">
+                        <i class="fas fa-download"></i> Download PDF
+                    </a>
+                    <a href="Yousef Resume .pdf" target="_blank" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-arrow-up-right-from-square"></i> Open in New Tab
+                    </a>
+                </div>
+            </div>
 
-    <!-- FOOTER -->
-    <footer class="relative z-10 w-full border-t border-white/5 py-8 px-6 mt-auto">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="mono text-white/30 text-sm">&lt;YA/&gt; &copy; 2025 Yousef Abdelsalam</div>
-            <div class="flex flex-wrap gap-6 text-sm text-white/45 justify-center">
-                <a href="./index.html"   class="hover:text-white transition">Home</a>
-                <a href="./about.html"   class="hover:text-white transition">About</a>
+            <!-- ════════════════ EDUCATION & AWARDS TIMELINE ════════════════ -->
+            <div class="mb-12">
+                <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="fas fa-graduation-cap text-blue-400"></i> Education &amp; Experience
+                </h2>
+
+                <div class="space-y-4">
+                    
+                    <!-- University of Guelph -->
+                    <div class="card p-5 border-l-4 border-l-amber-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-base font-bold text-white">University of Guelph</h3>
+                            <span class="tag tag-amber">2024 &ndash; 2028</span>
+                        </div>
+                        <p class="text-sm font-medium text-blue-400 mb-2">Bachelor of Software Engineering (Candidate)</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Focusing on software systems architecture, object-oriented design, algorithm analysis, low-level systems programming, and modern software engineering lifecycles.
+                        </p>
+                    </div>
+
+                    <!-- Hammer Hacks -->
+                    <div class="card p-5 border-l-4 border-l-emerald-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-base font-bold text-white">Hammer Hacks 2024 &mdash; 1st Place Winner</h3>
+                            <span class="tag tag-emerald">Championship</span>
+                        </div>
+                        <p class="text-sm font-medium text-emerald-400 mb-2">Hackathon Team Lead &amp; Developer</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Designed and engineered a complete 2D arcade physics game within a 24-hour sprint. Implemented game mechanics, collision boundaries, and scoring loops under strict hackathon deadlines.
+                        </p>
+                    </div>
+
+                    <!-- Secondary School -->
+                    <div class="card p-5 border-l-4 border-l-blue-500">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                            <h3 class="text-base font-bold text-white">Secondary School &mdash; Computer Science &amp; Robotics</h3>
+                            <span class="tag tag-blue">Honors</span>
+                        </div>
+                        <p class="text-sm font-medium text-slate-300 mb-2">Grade 11 &amp; 12 Honors</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Coursework in Computer Science (ICS3U/ICS4U), mathematics, physics, and robotics. Built autonomous clawbot routines in C++/Python with sensor integration and pathfinding logic.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ════════════════ PDF EMBED VIEWER ════════════════ -->
+            <div>
+                <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-eye text-blue-400"></i> Interactive PDF Document
+                </h2>
+                <div class="card overflow-hidden p-1 bg-slate-950">
+                    <iframe src="Yousef Resume .pdf" class="w-full h-[650px] rounded border-0" title="Yousef Abdelsalam Resume">
+                        <div class="p-8 text-center text-slate-400">
+                            <p class="mb-4">Inline PDF preview is not supported on your mobile device.</p>
+                            <a href="Yousef Resume .pdf" download class="btn btn-primary btn-sm">
+                                <i class="fas fa-download"></i> Download Resume PDF
+                            </a>
+                        </div>
+                    </iframe>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-400 flex items-center gap-2">
+                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
+                <span>&copy; 2026 Yousef Abdelsalam</span>
+            </div>
+            <div class="flex items-center gap-5 text-sm text-slate-400">
+                <a href="./about.html" class="hover:text-white transition">About</a>
                 <a href="./Project.html" class="hover:text-white transition">Projects</a>
-                <a href="./Photos.html"  class="hover:text-white transition">Photography</a>
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="hover:text-white transition">GitHub</a>
+                <a href="./html.html" class="hover:text-white transition">Resume</a>
+                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
 
-    <script>
-        const toggle = document.getElementById('nav-toggle');
-        const mobile = document.getElementById('nav-mobile');
-        if (toggle) toggle.addEventListener('click', () => mobile.classList.toggle('hidden'));
-        const path = window.location.pathname;
-        document.querySelectorAll('.nav-link').forEach(a => {
-            const href = a.getAttribute('href').replace('./', '');
-            if (path.endsWith(href)) a.classList.add('nav-active', 'font-semibold');
-        });
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

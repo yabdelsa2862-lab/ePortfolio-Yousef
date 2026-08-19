@@ -3,718 +3,683 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Yousef Abdelsalam</title>
+    <title>Projects | Yousef Abdelsalam · Software Engineering</title>
+    <meta name="description" content="Explore software projects, game engines, mobile apps, robotics code, and machine learning models built by Yousef Abdelsalam.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050b18;
-            color: #fff;
-            overflow-x: hidden;
-        }
-        body::before {
-            content: '';
-            position: fixed; inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255%2C255%2C255%2C0.055)'/%3E%3C/svg%3E");
-            background-size: 36px 36px;
-            pointer-events: none; z-index: 0;
-            will-change: auto;
-        }
-        body::after {
-            content: '';
-            position: fixed; inset: 0;
-            background:
-                radial-gradient(ellipse 60% 50% at 10% 30%, rgba(59,130,246,0.07) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 40% at 90% 80%, rgba(139,92,246,0.07) 0%, transparent 60%);
-            pointer-events: none; z-index: 0;
-        }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        .nav-glass {
-            background: rgba(5,11,24,0.85);
-            border: 1px solid rgba(255,255,255,0.08);
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-        }
-        .glass-card {
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            transition: all 0.3s ease;
-        }
-        .glass-card:hover {
-            background: rgba(255,255,255,0.065);
-            border-color: rgba(59,130,246,0.3);
-        }
-        .grad-text {
-            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .btn-blue {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            transition: all 0.3s;
-        }
-        .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59,130,246,0.4); }
-        .btn-green {
-            background: rgba(34,197,94,0.15);
-            border: 1px solid rgba(34,197,94,0.3);
-            color: #86efac;
-            transition: all 0.3s;
-        }
-        .btn-green:hover { background: rgba(34,197,94,0.25); transform: translateY(-2px); }
-        .btn-white {
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.14);
-            transition: all 0.3s;
-        }
-        .btn-white:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
-        .btn-red {
-            background: rgba(239,68,68,0.15);
-            border: 1px solid rgba(239,68,68,0.3);
-            color: #fca5a5;
-            transition: all 0.3s;
-        }
-        .tech-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            padding: 3px 10px;
-            border-radius: 9999px;
-            background: rgba(59,130,246,0.1);
-            border: 1px solid rgba(59,130,246,0.2);
-            color: #93c5fd;
-            white-space: nowrap;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(32px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .anim-1 { animation: fadeUp 0.8s ease-out 0.1s both; }
-        .anim-2 { animation: fadeUp 0.8s ease-out 0.3s both; }
-        .anim-3 { animation: fadeUp 0.8s ease-out 0.5s both; }
-        .reveal {
-            opacity: 0; transform: translateY(28px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-            will-change: opacity, transform;
-        }
-        .reveal.visible { opacity: 1; transform: none; will-change: auto; }
-        .nav-active { color: #60a5fa !important; }
-        .blurred { position: relative; display: inline-block; cursor: pointer; }
-        .blurred::after {
-            content: "Copied!"; position: absolute; inset: 0;
-            background: rgba(0,0,0,0.85); color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 6px; opacity: 0; transition: opacity 0.4s; z-index: 10;
-        }
-        .blurred.copied::after { opacity: 1; }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #050b18; }
-        ::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.4); border-radius: 3px; }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem; letter-spacing: 0.15em;
-            text-transform: uppercase; color: #60a5fa;
-        }
-        .glow-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(96,165,250,0.5), transparent); }
-        /* Year badge */
-        .year-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            padding: 4px 14px;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        .year-11 {
-            background: rgba(59,130,246,0.12);
-            border: 1px solid rgba(59,130,246,0.3);
-            color: #93c5fd;
-        }
-        .year-12 {
-            background: rgba(139,92,246,0.12);
-            border: 1px solid rgba(139,92,246,0.3);
-            color: #c4b5fd;
-        }
-        /* Project card image */
-        .proj-img {
-            width: 100%; height: 180px;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-        .proj-img-wrap:hover .proj-img { transform: scale(1.04); }
-    </style>
 </head>
-<body class="relative min-h-screen flex flex-col">
+<body>
 
-    <!-- NAV -->
-    <nav class="fixed w-full top-0 left-0 z-50 px-4 pt-4 pb-2">
-        <div class="max-w-5xl mx-auto nav-glass rounded-2xl px-6 py-3 flex items-center justify-between">
-            <a href="./index.html" class="mono text-lg font-bold grad-text">&lt;YA/&gt;</a>
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white transition">
+    <div class="ambient-bg"></div>
+    <div class="grid-pattern"></div>
+
+    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="./index.html" class="nav-brand">
+                <span class="text-blue-400">&lt;YA/&gt;</span>
+                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
+            </a>
+
+            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <ul class="hidden md:flex gap-7 items-center">
-                <li><a href="./index.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Photography</a></li>
+
+            <ul class="hidden md:flex nav-links">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a href="./about.html">About</a></li>
+                <li class="nav-item"><a href="./Project.html" class="active">Projects</a></li>
+                <li class="nav-item"><a href="./html.html">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html">Photography</a></li>
             </ul>
-            <div class="hidden md:flex gap-4">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="text-white/50 hover:text-white transition text-lg"><i class="fab fa-github"></i></a>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
+                    <i class="fab fa-github"></i>
+                </a>
             </div>
-        </div>
-        <div id="nav-mobile" class="hidden md:hidden mt-2 max-w-5xl mx-auto nav-glass rounded-xl p-4">
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
             <ul class="flex flex-col gap-1">
-                <li><a href="./index.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Photography</a></li>
+                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
+                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
+                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
+                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
+                <li class="pt-2 border-t border-white/10 mt-1">
+                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
+                        <i class="fab fa-github"></i> GitHub Profile
+                    </a>
+                </li>
             </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- HEADER -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pt-36 pb-12">
-        <p class="section-label mb-4 anim-1">// My Work</p>
-        <h1 class="text-5xl md:text-6xl font-black mb-4 anim-2">
-            <span class="grad-text">Projects</span>
-        </h1>
-        <p class="text-white/55 text-lg max-w-xl anim-3">
-            A collection of everything I've built — games, AI experiments, mobile apps, and web projects from Grade 11 &amp; 12.
-        </p>
-    </section>
+    <!-- ════════════════════════════════ HEADER & FILTERS ════════════════════════════════ -->
+    <main class="relative z-10 flex-1">
+        <section class="max-w-5xl mx-auto px-6 pt-36 pb-8">
+            <div class="mb-3">
+                <span class="section-tag">// Engineering Portfolio</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+                Projects &amp; Repositories
+            </h1>
+            <p class="text-slate-400 text-base max-w-2xl mb-8">
+                A complete directory of everything I've built — native iOS applications, reinforcement learning agents, game engines, autonomous robotics, and systems architecture.
+            </p>
 
-    <!-- ════════════════ GRADE 11 ════════════════ -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-16">
-        <div class="glow-line mb-12 reveal"></div>
-        <div class="flex items-center gap-3 mb-8 reveal">
-            <span class="year-badge year-11">Grade 11</span>
-            <h2 class="text-2xl font-bold text-white/90">First-Year Projects</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            <!-- Pong Game -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.05s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900">
-                    <img src="./images/pong.png" alt="Pong Game" class="proj-img">
+            <!-- Search & Filters Bar -->
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center pt-6 border-t border-white/10">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="project-search" placeholder="Search by name, technology, or keyword..."
+                           class="w-full bg-[#0a0e17] border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
                 </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Pong Game</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A classic Pong game rebuilt in HTML5, CSS, and JavaScript so it runs directly in the browser.
-                        Showcases DOM manipulation, canvas rendering, and game loop logic.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">HTML5</span>
-                        <span class="tech-badge">CSS</span>
-                        <span class="tech-badge">JavaScript</span>
-                        <span class="tech-badge">Canvas API</span>
-                    </div>
-                    <div class="flex gap-3">
-                        <a href="./pong.html" class="btn-blue text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fas fa-play"></i> Play Now
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/Pong/releases/download/python/PONG.PYTHON.7z"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-1.5" id="filter-container">
+                    <button class="filter-btn active" data-filter="all">All (<span id="count-all">14</span>)</button>
+                    <button class="filter-btn" data-filter="mobile">iOS &amp; Mobile</button>
+                    <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
+                    <button class="filter-btn" data-filter="gamedev">Game Dev</button>
+                    <button class="filter-btn" data-filter="robotics">Robotics</button>
+                    <button class="filter-btn" data-filter="systems">Systems &amp; Tools</button>
                 </div>
             </div>
+        </section>
 
-            <!-- AI Snake -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.1s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900 relative">
-                    <img src="./images/ai.gif" alt="AI Snake" class="proj-img">
-                    <div class="absolute top-3 right-3">
-                        <span class="mono text-xs px-2 py-1 rounded-md bg-black/60 border border-white/10 text-green-400">AI / ML</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">AI Snake</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        An AI agent that teaches itself to play Snake using machine learning and reinforcement learning
-                        techniques. Watch it improve over time — implemented entirely in Python.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Machine Learning</span>
-                        <span class="tech-badge">Reinforcement Learning</span>
-                    </div>
-                    <div class="flex gap-3">
-                        <a href="https://github.com/yabdelsa2862-lab/Ai-Snake/releases/download/Ai_Snake/SnakeAI.7z"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <!-- ════════════════════════════════ PROJECTS GRID ════════════════════════════════ -->
+        <section class="max-w-5xl mx-auto px-6 pb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
 
-            <!-- Flappy Bird -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.15s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900">
-                    <img src="./images/flappy-bird.jpg" alt="Flappy Bird" class="proj-img">
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Flappy Bird</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A faithful recreation of Flappy Bird using Python and Pygame. Features sprite animations,
-                        collision detection, and a scoring system. Download and run locally.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Pygame</span>
+                <!-- 1. Fashionista -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile ai" id="fashionista">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
+                        <img src="./images/Fashionista.JPEG" alt="Fashionista iOS App" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-black/70 border border-white/10 text-purple-300">
+                            Swift · CoreML
+                        </span>
                     </div>
-                    <div class="flex gap-3">
-                        <a href="FlappyBird.7z" class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Careers Affected by AI -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal group" style="transition-delay:0.2s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900 relative">
-                    <img src="./images/ai-careers.png" alt="AI Careers Presentation"
-                         class="proj-img transition-opacity duration-300 group-hover:opacity-0">
-                    <video src="./assets/Careers.mp4" autoplay muted loop playsinline
-                           class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"></video>
-                    <div class="absolute bottom-3 left-3">
-                        <span class="mono text-xs px-2 py-1 rounded-md bg-black/70 border border-white/10 text-orange-300">Hover to preview</span>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Careers Affected by AI</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A research-backed PowerPoint presentation exploring how Artificial Intelligence is transforming
-                        various career paths — from automation to augmentation.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Research</span>
-                        <span class="tech-badge">PowerPoint</span>
-                        <span class="tech-badge">AI / ML</span>
-                    </div>
-                    <div class="flex gap-3">
-                        <a href="./assets/Careers.pptx" class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download PPTX
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bowling Game -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.25s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900">
-                    <img src="./images/bowling.png" alt="Bowling Game" class="proj-img">
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Bowling Game <span class="text-white/40 text-base font-normal">(Unity)</span></h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A fully functional 3D Bowling game built in Unity. Features realistic physics, pin collisions,
-                        and a complete scoring system. Download and play on Windows.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Unity</span>
-                        <span class="tech-badge">C#</span>
-                        <span class="tech-badge">3D Physics</span>
-                    </div>
-                    <div class="flex gap-3">
-                        <a href="Bowling.zip" download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Unity Game (BETA) -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.3s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900 flex items-center justify-center bg-gradient-to-br from-gray-900 to-blue-950">
-                    <div class="flex flex-col items-center gap-3 py-8">
-                        <img src="images/MainMenu.png" alt="Unity Game Menu" class="h-28 object-contain rounded-lg">
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">
-                        Unity Game <span class="mono text-blue-400 text-xs px-2 py-0.5 rounded-md bg-blue-400/10 border border-blue-400/25 ml-1">BETA</span>
-                    </h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A custom Unity game available to play directly in the browser via WebAssembly, or download
-                        as a standalone build. Built with WASD controls, jump, and restart mechanics.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Unity</span>
-                        <span class="tech-badge">C#</span>
-                        <span class="tech-badge">WebAssembly</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="UnityGame.html" class="btn-blue text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fas fa-play"></i> Play in Browser
-                        </a>
-                        <a href="SpaceShooter.7z" download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ════════════════ GRADE 12 ════════════════ -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-24">
-        <div class="glow-line mb-12 reveal"></div>
-        <div class="flex items-center gap-3 mb-8 reveal">
-            <span class="year-badge year-12">Grade 12</span>
-            <h2 class="text-2xl font-bold text-white/90">Advanced Projects</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            <!-- Fashionista -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.05s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900">
-                    <img src="./images/Fashionista.JPEG" alt="Fashionista iOS App"
-                         class="w-full h-48 object-cover transition-transform duration-400">
-                </div>
-                <div class="p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xl font-bold">Fashionista</h3>
-                        <span class="btn-red text-xs px-3 py-1 rounded-lg font-semibold">Mac Required</span>
-                    </div>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        An innovative iOS app integrating CoreML for real-time garment recognition with a locally
-                        hosted Gemma 2-2B LLM to provide personalized style coaching — all on-device for full privacy.
-                        Built with the MediaPipe Tasks GenAI framework.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Swift</span>
-                        <span class="tech-badge">iOS</span>
-                        <span class="tech-badge">CoreML</span>
-                        <span class="tech-badge">Gemma 2 LLM</span>
-                        <span class="tech-badge">MediaPipe</span>
-                        <span class="tech-badge">On-Device AI</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official" target="_blank"
-                           class="btn-white text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fab fa-github"></i> Repository
-                        </a>
-                        <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official/archive/refs/heads/main.zip"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownloadMac(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mario -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.1s">
-                <div class="overflow-hidden bg-gradient-to-br from-blue-950 to-gray-900 flex items-center justify-center h-48 proj-img-wrap">
-                    <div class="flex flex-col items-center gap-3 text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-red-500/15 border border-red-500/25 flex items-center justify-center">
-                            <i class="fas fa-gamepad text-red-400 text-3xl"></i>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Fashionista</h2>
+                                <span class="tag tag-purple">iOS App</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                On-device AI style coach combining CoreML for real-time garment recognition with a locally hosted Gemma 2-2B LLM via MediaPipe Tasks GenAI. Runs completely offline for privacy.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Swift</span>
+                                <span class="tag">CoreML</span>
+                                <span class="tag">Gemma 2 LLM</span>
+                                <span class="tag">MediaPipe</span>
+                                <span class="tag">iOS</span>
+                            </div>
                         </div>
-                        <p class="mono text-red-400 text-xs">Python Platformer</p>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Mario</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A Mario-inspired platformer game built with Python. Recreating the classic experience with
-                        custom levels, smooth movement mechanics, enemies, and collision detection — pure Python game dev.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">Pygame</span>
-                        <span class="tech-badge">Game Design</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="https://github.com/yabdelsa2862-lab/Mario" target="_blank"
-                           class="btn-white text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fab fa-github"></i> Repository
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/Mario/archive/refs/heads/main.zip"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VEXcode Clawbot -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.15s">
-                <div class="proj-img-wrap overflow-hidden bg-gray-900">
-                    <img src="./images/clawbot.jpg" alt="VEXcode Clawbot" class="proj-img">
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">VEXcode Clawbot</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A robotics program designed to coordinate autonomous and driver-controlled movements for a V5 Clawbot. Implements wheel encoders, bumper switches, and ultrasonic sensors to enable precise navigation, obstacle avoidance, and object retrieval tasks.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">C++ / Python</span>
-                        <span class="tech-badge">VEX V5 Robotics</span>
-                        <span class="tech-badge">Hardware Integration</span>
-                        <span class="tech-badge">Sensor Logic</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot" target="_blank"
-                           class="btn-white text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fab fa-github"></i> Repository
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot/archive/refs/heads/main.zip"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Negus's Room -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.2s">
-                <div class="overflow-hidden bg-gradient-to-br from-emerald-950/40 to-gray-900 flex items-center justify-center h-48 proj-img-wrap">
-                    <div class="flex flex-col items-center gap-3 text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center">
-                            <i class="fas fa-school text-emerald-400 text-3xl"></i>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                            <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official/archive/refs/heads/main.zip" 
+                               class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Fashionista Source', true)">
+                                <i class="fas fa-download"></i> Download Source (Mac)
+                            </a>
                         </div>
-                        <p class="mono text-emerald-400 text-xs">Classroom Navigation Simulation</p>
                     </div>
                 </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Negus's Room Navigation</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A robot navigation program developed in VEXcode for a virtual or physical classroom simulation. Coordinates sensors and movement routines to autonomously map, traverse, and solve custom classroom-mapped grids.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">VEXcode VR</span>
-                        <span class="tech-badge">C++ / Python</span>
-                        <span class="tech-badge">Pathfinding</span>
-                        <span class="tech-badge">Grid Mapping</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="https://github.com/yabdelsa2862-lab/Negus-s-room" target="_blank"
-                           class="btn-white text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fab fa-github"></i> Repository
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/Negus-s-room/archive/refs/heads/main.zip"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- AI Snake in R -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.25s">
-                <div class="overflow-hidden bg-gradient-to-br from-violet-950/40 to-gray-900 flex items-center justify-center h-48 proj-img-wrap">
-                    <div class="flex flex-col items-center gap-3 text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center">
-                            <i class="fas fa-chart-line text-purple-400 text-3xl"></i>
+                <!-- 2. Diet Tracker iOS App -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile">
+                    <div class="h-44 bg-gradient-to-br from-emerald-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-heart-pulse"></i>
+                            </div>
+                            <p class="font-mono text-xs text-emerald-400">iOS Health &amp; Nutrition</p>
                         </div>
-                        <p class="mono text-purple-400 text-xs">Algorithmic ML in R</p>
                     </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">AI Snake using R</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        An implementation of the classic Snake game utilizing R, focusing on training an AI agent. Evaluates algorithmic decision-making, pathfinding, or reward functions (such as Q-learning) to optimize the snake's survival rate and score, showcasing R's statistics and charting capabilities.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">R Language</span>
-                        <span class="tech-badge">Machine Learning</span>
-                        <span class="tech-badge">Reinforcement Learning</span>
-                        <span class="tech-badge">Data Vis</span>
-                    </div>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R" target="_blank"
-                           class="btn-white text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fab fa-github"></i> Repository
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R/archive/refs/heads/main.zip"
-                           download class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Career Presentation -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.3s">
-                <div class="overflow-hidden bg-gradient-to-br from-blue-900/30 to-violet-950/30 flex items-center justify-center h-48 proj-img-wrap">
-                    <div class="flex flex-col items-center gap-3 text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center">
-                            <i class="fas fa-file-powerpoint text-blue-400 text-3xl"></i>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Diet Tracker iOS</h2>
+                                <span class="tag tag-emerald">iOS App</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                A native iOS nutrition and macro-nutrient tracking app engineered with local CoreData persistence and strict on-device data privacy architecture.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Swift</span>
+                                <span class="tag">SwiftUI</span>
+                                <span class="tag">CoreData</span>
+                                <span class="tag">Privacy Architecture</span>
+                            </div>
                         </div>
-                        <p class="mono text-blue-400 text-xs">AI Career Analysis</p>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">AI / ML Engineer Career Presentation</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A research-backed presentation examining the required skills, mathematical foundations, salary scales, and future outlook of AI / ML engineering in the age of automation. Includes scenario analysis for AI augmentation and junior-role obsolescence.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">Research</span>
-                        <span class="tech-badge">PowerPoint</span>
-                        <span class="tech-badge">AI Outlook</span>
-                        <span class="tech-badge">ML Careers</span>
-                    </div>
-                    <p class="text-white/40 text-xs mb-3">Downloads slide deck presentation (PPTX format, 56 KB) to your device.</p>
-                    <div class="flex gap-3">
-                        <a href="./assets/Career presentation.pptx" download
-                           class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download PPTX
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pac-Man DFD -->
-            <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay:0.35s">
-                <div class="overflow-hidden bg-gradient-to-br from-rose-950/30 to-gray-900 flex items-center justify-center h-48 proj-img-wrap">
-                    <div class="flex flex-col items-center gap-3 text-center">
-                        <div class="w-20 h-20 rounded-2xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center">
-                            <i class="fas fa-diagram-project text-rose-400 text-3xl"></i>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/Privacy-Policy-DiettrackeriOSAPP" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Policy &amp; Docs
+                            </a>
                         </div>
-                        <p class="mono text-rose-400 text-xs">Pac-Man DFD System Design</p>
                     </div>
                 </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">Pac-Man System Architecture (DFD)</h3>
-                    <p class="text-white/55 text-sm leading-relaxed mb-4">
-                        A detailed, multi-level Data Flow Diagram (DFD) mapping the system architecture of Pac-Man. Outlines inputs, database storage read/writes (score logs), collision logic (position comparison), and state transitions for ghost entities (chase, scatter, frightened modes).
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-badge">System Design</span>
-                        <span class="tech-badge">Data Flow Diagram</span>
-                        <span class="tech-badge">Technical Writing</span>
-                        <span class="tech-badge">State Machines</span>
+
+                <!-- 3. AI Snake (Python Reinforcement Learning) -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="ai gamedev">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
+                        <img src="./images/ai.gif" alt="AI Snake Training" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-black/70 border border-white/10 text-emerald-300">
+                            Deep Q-Learning
+                        </span>
                     </div>
-                    <p class="text-white/40 text-xs mb-3">Opens the DFD document (PDF format, 370 KB) in a new tab, or download it directly.</p>
-                    <div class="flex gap-3 flex-wrap">
-                        <a href="./assets/DFD.pdf" target="_blank"
-                           class="btn-blue text-white px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2">
-                            <i class="fas fa-external-link-alt"></i> Open PDF DFD
-                        </a>
-                        <a href="./assets/DFD.pdf" download
-                           class="btn-green px-5 py-2 rounded-lg text-sm font-semibold inline-flex items-center gap-2"
-                           onclick="triggerDownload(event)">
-                            <i class="fas fa-download"></i> Download PDF
-                        </a>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">AI Snake (Python RL)</h2>
+                                <span class="tag tag-emerald">Machine Learning</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                A reinforcement learning model that learns optimal game strategies from zero prior knowledge through Deep Q-Learning state spaces, reward penalties, and bellman equations.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pygame</span>
+                                <span class="tag">Q-Learning</span>
+                                <span class="tag">Neural Networks</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/AI-Snake-Grd11" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                            <a href="https://github.com/yabdelsa2862-lab/Ai-Snake/releases/download/Ai_Snake/SnakeAI.7z" class="btn btn-emerald btn-sm"
+                               onclick="handleDownload(event, 'AI Snake Python Build')">
+                                <i class="fas fa-download"></i> Download Build (.7z)
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-        </div>
-    </section>
-
-    <!-- Download Overlay -->
-    <div id="download-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 transition-opacity duration-500 opacity-0">
-        <div class="absolute top-6 right-6 text-center text-white">
-            <div class="glass-card rounded-2xl p-5 flex flex-col items-center gap-3 border border-white/15">
-                <svg class="w-8 h-8 text-blue-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                </svg>
-                <p class="font-semibold">Check your downloads!</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mac Download Overlay -->
-    <div id="mac-download-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 transition-opacity duration-500 opacity-0">
-        <div class="absolute top-6 right-6 text-white">
-            <div class="glass-card rounded-2xl p-5 flex flex-col gap-3 border border-red-500/25">
-                <div class="flex items-center gap-2">
-                    <i class="fas fa-apple text-white text-xl"></i>
-                    <span class="font-bold text-red-400">Mac Required</span>
+                <!-- 4. AI Snake in R -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="ai systems">
+                    <div class="h-44 bg-gradient-to-br from-violet-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <p class="font-mono text-xs text-purple-400">Statistical RL in R</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">AI Snake in R</h2>
+                                <span class="tag tag-purple">Statistical ML</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Reimplementation of Snake AI algorithms in R, focusing on statistical evaluation of survival metrics, reward convergence distributions, and performance visualization.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">R Language</span>
+                                <span class="tag">Statistical Modeling</span>
+                                <span class="tag">Reinforcement Learning</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                            <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
+                               onclick="handleDownload(event, 'AI Snake R Source')">
+                                <i class="fas fa-download"></i> Download Source (.zip)
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <p class="text-sm text-white/70">This project requires macOS to run (Xcode + iOS Simulator).</p>
-                <div class="flex items-center gap-2">
-                    <svg class="w-6 h-6 text-blue-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                    </svg>
-                    <p class="text-sm">Check your downloads</p>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- FOOTER -->
-    <footer class="relative z-10 w-full border-t border-white/5 py-8 px-6 mt-auto">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="mono text-white/30 text-sm">&lt;YA/&gt; &copy; 2025 Yousef Abdelsalam</div>
-            <div class="flex flex-wrap gap-6 text-sm text-white/45 justify-center">
-                <a href="./index.html"   class="hover:text-white transition">Home</a>
-                <a href="./about.html"   class="hover:text-white transition">About</a>
-                <a href="./html.html"    class="hover:text-white transition">Resume</a>
-                <a href="./Photos.html"  class="hover:text-white transition">Photography</a>
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="hover:text-white transition">GitHub</a>
+                <!-- 5. Hammer Hacks 2024 Winner & Unity Space Shooter -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
+                        <img src="./images/MainMenu.png" alt="Unity Game Menu" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/80 text-black font-bold">
+                            🏆 1st Place Winner
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Unity Space Shooter &amp; Hackathon Game</h2>
+                                <span class="tag tag-amber">Hackathon Winner</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Built in 24 hours to win 1st Place at Hammer Hacks 2024. Features responsive WASD controls, enemy AI wave spawning, particle explosions, and WebAssembly browser support.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Unity 3D</span>
+                                <span class="tag">C#</span>
+                                <span class="tag">WebAssembly</span>
+                                <span class="tag">Physics</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="./UnityGame.html" class="btn btn-primary btn-sm">
+                                <i class="fas fa-play"></i> Play in Browser
+                            </a>
+                            <a href="SpaceShooter.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Space Shooter Game Build')">
+                                <i class="fas fa-download"></i> Download Build (.7z)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Unity 3D Bowling -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
+                        <img src="./images/bowling.png" alt="Unity 3D Bowling" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Unity 3D Bowling</h2>
+                                <span class="tag tag-blue">3D Game</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Complete 3D bowling simulation in Unity with rigid-body physics, pin collision impulse mathematics, ball spin trajectory mechanics, and standard frame-by-frame scoring.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Unity</span>
+                                <span class="tag">C#</span>
+                                <span class="tag">RigidBody Physics</span>
+                                <span class="tag">3D Mathematics</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="Bowling.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Bowling Game Build')">
+                                <i class="fas fa-download"></i> Download Standalone Build (.7z)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. In-Browser Canvas Pong -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
+                        <img src="./images/pong.png" alt="Pong Canvas Game" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Pong Arcade Engine</h2>
+                                <span class="tag tag-blue">Playable In Browser</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Handcrafted classic Pong rebuilt using pure HTML5 Canvas and JavaScript with zero external frameworks. Features dynamic paddle collision physics and reactive AI opponent.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">HTML5 Canvas</span>
+                                <span class="tag">Game Loop Logic</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="./pong.html" class="btn btn-primary btn-sm">
+                                <i class="fas fa-play"></i> Play Game Now
+                            </a>
+                            <a href="https://github.com/yabdelsa2862-lab/Pong/releases/download/python/PONG.PYTHON.7z" class="btn btn-secondary btn-sm"
+                               onclick="handleDownload(event, 'Python Pong Build')">
+                                <i class="fas fa-download"></i> Python Edition
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Mario Platformer -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
+                    <div class="h-44 bg-gradient-to-br from-blue-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <p class="font-mono text-xs text-red-400">Python Platformer Engine</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Mario Platformer Engine</h2>
+                                <span class="tag tag-blue">Python Game</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Custom 2D platformer engine built from scratch in Python and Pygame featuring tile-based level rendering, jump velocity curves, collision boundaries, and enemy logic.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pygame</span>
+                                <span class="tag">Tile Mapping</span>
+                                <span class="tag">Physics</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/Platformer" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                            <a href="https://github.com/yabdelsa2862-lab/Platformer/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
+                               onclick="handleDownload(event, 'Mario Platformer Source')">
+                                <i class="fas fa-download"></i> Download Source (.zip)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Flappy Bird Clone -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
+                        <img src="./images/flappy-bird.jpg" alt="Flappy Bird Pygame" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Flappy Bird Clone</h2>
+                                <span class="tag tag-blue">Python Game</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Faithful recreation of Flappy Bird in Python and Pygame featuring sprite animation states, gravity physics, precision bounding-box collision detection, and score tracking.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Python</span>
+                                <span class="tag">Pygame</span>
+                                <span class="tag">Sprite Animation</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="FlappyBird.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Flappy Bird Game Build')">
+                                <i class="fas fa-download"></i> Download Standalone Build (.7z)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. VEXcode Autonomous Clawbot -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="robotics">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
+                        <img src="./images/clawbot.jpg" alt="VEXcode Clawbot" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">VEXcode Autonomous Clawbot</h2>
+                                <span class="tag tag-blue">Robotics &amp; Embedded</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Robotics firmware coordinating autonomous object retrieval and precision steering. Integrates optical shaft encoders, bumper switches, and ultrasonic sensors.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">C++</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">VEX V5</span>
+                                <span class="tag">Sensor Fusion</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                            <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
+                               onclick="handleDownload(event, 'Clawbot Code')">
+                                <i class="fas fa-download"></i> Download Code (.zip)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Negus's Room Autonomous Pathfinding -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="robotics systems">
+                    <div class="h-44 bg-gradient-to-br from-blue-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <p class="font-mono text-xs text-blue-400">Classroom Grid Mapping</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Negus's Room Navigation</h2>
+                                <span class="tag tag-blue">Robotics &amp; Mapping</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Autonomous pathfinding algorithm mapping and navigating complex simulated classroom environments using sensor feedback and dead-reckoning movement routines.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">VEXcode</span>
+                                <span class="tag">C++ / Python</span>
+                                <span class="tag">Pathfinding</span>
+                                <span class="tag">Grid Traversal</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/Negus-s-room" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. 3D Modeler -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
+                    <div class="h-44 bg-gradient-to-br from-amber-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <p class="font-mono text-xs text-amber-400">3D Matrix Engine</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">3D Modeler &amp; Wireframe Engine</h2>
+                                <span class="tag tag-amber">Computer Graphics</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Python graphics application implementing 3D vertex projection onto a 2D screen, matrix transformations (rotation, scaling, translation), and wireframe mesh rendering.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Python</span>
+                                <span class="tag">Linear Algebra</span>
+                                <span class="tag">3D Projection</span>
+                                <span class="tag">Graphics</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/3D-Modeler" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. Logic Gates Circuit Simulator -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
+                    <div class="h-44 bg-gradient-to-br from-indigo-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <p class="font-mono text-xs text-indigo-400">Digital Logic Simulation</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Logic Gates Simulator</h2>
+                                <span class="tag tag-blue">Digital Systems</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                An interactive software simulator for boolean algebra and digital logic circuits (AND, OR, NOT, XOR, NAND) validating truth tables and signal propagation.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">Boolean Logic</span>
+                                <span class="tag">Digital Circuits</span>
+                                <span class="tag">Computer Architecture</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="https://github.com/yabdelsa2862-lab/Logic-Gates" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+                                <i class="fab fa-github"></i> Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. Pac-Man DFD System Architecture -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
+                    <div class="h-44 bg-gradient-to-br from-rose-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
+                        <div class="text-center">
+                            <div class="w-14 h-14 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto mb-2 text-2xl">
+                                <i class="fas fa-diagram-project"></i>
+                            </div>
+                            <p class="font-mono text-xs text-rose-400">Software Architecture</p>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">Pac-Man DFD System Architecture</h2>
+                                <span class="tag tag-rose">System Design</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Multi-level Data Flow Diagram (DFD) formalizing the subsystem architecture of Pac-Man: score logging data stores, entity collision comparisons, and ghost AI state transitions.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">System Design</span>
+                                <span class="tag">DFD Specification</span>
+                                <span class="tag">State Machines</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="./assets/DFD.pdf" target="_blank" class="btn btn-primary btn-sm">
+                                <i class="fas fa-file-pdf"></i> View PDF DFD
+                            </a>
+                            <a href="./assets/DFD.pdf" download class="btn btn-secondary btn-sm" onclick="handleDownload(event, 'Pac-Man DFD PDF')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. AI & ML Careers Research -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card group" data-category="ai systems">
+                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
+                        <img src="./images/ai-careers.png" alt="AI Careers Presentation" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-0">
+                        <video src="./assets/Careers.mp4" autoplay muted loop playsinline
+                               class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"></video>
+                        <span class="absolute bottom-2 left-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 border border-white/10 text-amber-300">
+                            Hover for video preview
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">AI / ML Engineering Career Research</h2>
+                                <span class="tag tag-amber">Technical Research</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Research analysis investigating the mathematical foundations, compensation scales, and automated disruption of software &amp; machine learning engineering.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">AI Impact</span>
+                                <span class="tag">Research</span>
+                                <span class="tag">Slide Deck</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            <a href="./assets/Careers.pptx" download class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'AI Careers Presentation (.pptx)')">
+                                <i class="fas fa-download"></i> Download PPTX (5 MB)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State for Search -->
+            <div id="no-results" class="hidden py-16 text-center text-slate-400">
+                <i class="fas fa-search text-3xl mb-3 text-slate-500"></i>
+                <p class="text-base font-semibold text-white">No projects found</p>
+                <p class="text-sm">Try searching for a different technology, keyword, or clear the filter.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-400 flex items-center gap-2">
+                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
+                <span>&copy; 2026 Yousef Abdelsalam</span>
+            </div>
+            <div class="flex items-center gap-5 text-sm text-slate-400">
+                <a href="./about.html" class="hover:text-white transition">About</a>
+                <a href="./Project.html" class="hover:text-white transition">Projects</a>
+                <a href="./html.html" class="hover:text-white transition">Resume</a>
+                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
 
+    <script src="assets/js/main.js"></script>
     <script>
-        // Nav
-        const toggle = document.getElementById('nav-toggle');
-        const mobile = document.getElementById('nav-mobile');
-        if (toggle) toggle.addEventListener('click', () => mobile.classList.toggle('hidden'));
-        const path = window.location.pathname;
-        document.querySelectorAll('.nav-link').forEach(a => {
-            const href = a.getAttribute('href').replace('./', '');
-            if (path.endsWith(href)) a.classList.add('nav-active', 'font-semibold');
+        // ── Real-Time Search & Category Filtering ─────────────────────
+        const searchInput = document.getElementById('project-search');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const noResults = document.getElementById('no-results');
+        let currentFilter = 'all';
+
+        function updateProjectFilter() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category') || '';
+                const text = card.textContent.toLowerCase();
+
+                const matchesFilter = (currentFilter === 'all') || category.includes(currentFilter);
+                const matchesQuery = !query || text.includes(query);
+
+                if (matchesFilter && matchesQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                updateProjectFilter();
+            });
         });
 
-        // Reveal
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Download helpers
-        function showOverlay(id) {
-            const overlay = document.getElementById(id);
-            overlay.classList.remove('hidden');
-            setTimeout(() => overlay.classList.add('opacity-100'), 10);
-            setTimeout(() => {
-                overlay.classList.remove('opacity-100');
-                setTimeout(() => overlay.classList.add('hidden'), 500);
-            }, 4000);
-        }
-        function triggerDownload(event) {
-            event.preventDefault();
-            const href = event.currentTarget.getAttribute('href');
-            const a = document.createElement('a'); a.href = href; a.download = '';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            showOverlay('download-overlay');
-        }
-        function triggerDownloadMac(event) {
-            event.preventDefault();
-            const href = event.currentTarget.getAttribute('href');
-            const a = document.createElement('a'); a.href = href; a.download = '';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            showOverlay('mac-download-overlay');
-        }
+        searchInput.addEventListener('input', updateProjectFilter);
     </script>
 </body>
 </html>

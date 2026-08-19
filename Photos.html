@@ -4,349 +4,353 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photography | Yousef Abdelsalam</title>
+    <meta name="description" content="Photography portfolio of Yousef Abdelsalam capturing automotive details, nature scenery, portraits, and street life.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050b18;
-            color: #fff;
-            overflow-x: hidden;
-        }
-        body::before {
-            content: '';
-            position: fixed; inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg width='36' height='36' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='rgba(255%2C255%2C255%2C0.055)'/%3E%3C/svg%3E");
-            background-size: 36px 36px;
-            pointer-events: none; z-index: 0;
-            will-change: auto;
-        }
-        body::after {
-            content: '';
-            position: fixed; inset: 0;
-            background:
-                radial-gradient(ellipse 60% 50% at 20% 30%, rgba(139,92,246,0.06) 0%, transparent 60%),
-                radial-gradient(ellipse 50% 40% at 80% 70%, rgba(59,130,246,0.06) 0%, transparent 60%);
-            pointer-events: none; z-index: 0;
-        }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        .nav-glass {
-            background: rgba(5,11,24,0.85);
-            border: 1px solid rgba(255,255,255,0.08);
-            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-        }
-        .grad-text {
-            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(32px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .anim-1 { animation: fadeUp 0.8s ease-out 0.1s both; }
-        .anim-2 { animation: fadeUp 0.8s ease-out 0.3s both; }
-        .anim-3 { animation: fadeUp 0.8s ease-out 0.5s both; }
-        .reveal {
-            opacity: 0; transform: translateY(20px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            will-change: opacity, transform;
-        }
-        .reveal.visible { opacity: 1; transform: none; will-change: auto; }
-        .nav-active { color: #60a5fa !important; }
-        .blurred { position: relative; display: inline-block; cursor: pointer; }
-        .blurred::after {
-            content: "Copied!"; position: absolute; inset: 0;
-            background: rgba(0,0,0,0.85); color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 6px; opacity: 0; transition: opacity 0.4s; z-index: 10;
-        }
-        .blurred.copied::after { opacity: 1; }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #050b18; }
-        ::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.4); border-radius: 3px; }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem; letter-spacing: 0.15em;
-            text-transform: uppercase; color: #a78bfa;
-        }
-        .glow-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(167,139,250,0.5), transparent); }
-
-        /* Photo card */
         .photo-card {
             position: relative;
-            border-radius: 14px;
+            border-radius: var(--radius-sm);
             overflow: hidden;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.07);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            transition: all 0.25s ease;
         }
         .photo-card:hover {
-            transform: scale(1.03) translateY(-3px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            border-color: rgba(167,139,250,0.35);
+            border-color: var(--border-focus);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
         }
         .photo-card img {
-            width: 100%; height: 220px;
+            width: 100%;
+            height: 240px;
             object-fit: cover;
             display: block;
-            transition: filter 0.3s ease;
+            transition: transform 0.3s ease, filter 0.3s ease;
         }
         .photo-card:hover img {
-            filter: brightness(0.7);
+            transform: scale(1.03);
+            filter: brightness(0.85);
         }
-        .photo-caption {
-            position: absolute; inset: 0;
-            display: flex; align-items: flex-end;
-            padding: 14px;
-            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%);
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(3, 7, 18, 0.85) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 12px 14px;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
-        .photo-card:hover .photo-caption {
+        .photo-card:hover .photo-overlay {
             opacity: 1;
-        }
-        .photo-caption p {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.9);
-            font-weight: 500;
-            line-height: 1.3;
-        }
-
-        /* Lightbox */
-        #lightbox {
-            position: fixed; inset: 0; z-index: 100;
-            background: rgba(0,0,0,0.92);
-            backdrop-filter: blur(12px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        #lightbox.open { display: flex; }
-        #lightbox img {
-            max-width: 90vw;
-            max-height: 85vh;
-            object-fit: contain;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        #lightbox-close {
-            position: absolute;
-            top: 20px; right: 20px;
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.15);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s;
-            font-size: 1.2rem; color: white;
-        }
-        #lightbox-close:hover { background: rgba(255,255,255,0.2); }
-        #lightbox-caption {
-            position: absolute;
-            bottom: 24px;
-            left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.7);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 8px 20px;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.8);
-            white-space: nowrap;
         }
     </style>
 </head>
-<body class="relative min-h-screen flex flex-col">
+<body>
 
-    <!-- NAV -->
-    <nav class="fixed w-full top-0 left-0 z-50 px-4 pt-4 pb-2">
-        <div class="max-w-5xl mx-auto nav-glass rounded-2xl px-6 py-3 flex items-center justify-between">
-            <a href="./index.html" class="mono text-lg font-bold grad-text">&lt;YA/&gt;</a>
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white transition">
+    <div class="ambient-bg"></div>
+    <div class="grid-pattern"></div>
+
+    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="./index.html" class="nav-brand">
+                <span class="text-blue-400">&lt;YA/&gt;</span>
+                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
+            </a>
+
+            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
             </button>
-            <ul class="hidden md:flex gap-7 items-center">
-                <li><a href="./index.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="nav-link text-sm font-medium text-white/70 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="nav-link text-sm font-medium text-white/70 hover:text-white transition">Photography</a></li>
+
+            <ul class="hidden md:flex nav-links">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a href="./about.html">About</a></li>
+                <li class="nav-item"><a href="./Project.html">Projects</a></li>
+                <li class="nav-item"><a href="./html.html">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html" class="active">Photography</a></li>
             </ul>
-            <div class="hidden md:flex gap-4">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="text-white/50 hover:text-white transition text-lg"><i class="fab fa-github"></i></a>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
+                    <i class="fab fa-github"></i>
+                </a>
             </div>
-        </div>
-        <div id="nav-mobile" class="hidden md:hidden mt-2 max-w-5xl mx-auto nav-glass rounded-xl p-4">
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
             <ul class="flex flex-col gap-1">
-                <li><a href="./index.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Home</a></li>
-                <li><a href="./about.html"   class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">About</a></li>
-                <li><a href="./Project.html" class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Projects</a></li>
-                <li><a href="./html.html"    class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Resume</a></li>
-                <li><a href="./Photos.html"  class="block px-4 py-2.5 rounded-lg text-white/80 hover:bg-white/5 hover:text-white transition">Photography</a></li>
+                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
+                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
+                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
+                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
+                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
+                <li class="pt-2 border-t border-white/10 mt-1">
+                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
+                        <i class="fab fa-github"></i> GitHub Profile
+                    </a>
+                </li>
             </ul>
         </div>
-    </nav>
+    </header>
 
-    <!-- HEADER -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pt-36 pb-12">
-        <p class="section-label mb-4 anim-1">// Creative Work</p>
-        <h1 class="text-5xl md:text-6xl font-black mb-4 anim-2">
-            <span class="grad-text">Photography</span>
-        </h1>
-        <p class="text-white/55 text-lg max-w-xl anim-3">
-            A collection of photos I've captured over the years — cars, nature, cats, people, and everything in between.
-            Click any photo to view it full size.
-        </p>
-    </section>
+    <!-- ════════════════════════════════ HEADER & FILTERS ════════════════════════════════ -->
+    <main class="relative z-10 flex-1">
+        <section class="max-w-5xl mx-auto px-6 pt-36 pb-8">
+            <div class="mb-3">
+                <span class="section-tag">// Visual Arts &amp; Creative Work</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+                Photography
+            </h1>
+            <p class="text-slate-400 text-base max-w-2xl mb-8">
+                A creative collection of photos captured over the years — automotive details, street motion, portraits, pets, and landscapes. Click any image for full-screen view.
+            </p>
 
-    <!-- GALLERY -->
-    <section class="relative z-10 w-full max-w-5xl mx-auto px-6 pb-24">
-        <div class="glow-line mb-12 reveal"></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="gallery">
+            <!-- Filters Bar -->
+            <div class="flex flex-wrap gap-2 pt-6 border-t border-white/10" id="photo-filter-container">
+                <button class="filter-btn active" data-photo-filter="all">All Photos (18)</button>
+                <button class="filter-btn" data-photo-filter="automotive">Automotive</button>
+                <button class="filter-btn" data-photo-filter="nature">Nature &amp; Scenery</button>
+                <button class="filter-btn" data-photo-filter="portraits">Portraits</button>
+                <button class="filter-btn" data-photo-filter="animals">Animals</button>
+            </div>
+        </section>
 
-            <div class="photo-card reveal" style="transition-delay:0.03s" onclick="openLightbox(this)">
-                <img src="./images/image1.jpg" alt="Photo 1">
-                <div class="photo-caption"><p><i class="fas fa-camera mr-1"></i> My first Professional Photo</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.06s" onclick="openLightbox(this)">
-                <img src="./images/image2.jpg" alt="Photo 2">
-                <div class="photo-caption"><p><i class="fas fa-paw mr-1"></i> My Cat under the blanket</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.09s" onclick="openLightbox(this)">
-                <img src="./images/image3.jpg" alt="Photo 3">
-                <div class="photo-caption"><p><i class="fas fa-car mr-1"></i> Rolls Royce in a school garage</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.12s" onclick="openLightbox(this)">
-                <img src="./images/image4.jpg" alt="Photo 4">
-                <div class="photo-caption"><p><i class="fas fa-paw mr-1"></i> My Cat Again</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.15s" onclick="openLightbox(this)">
-                <img src="./images/image5.jpg" alt="Photo 5">
-                <div class="photo-caption"><p><i class="fas fa-user mr-1"></i> My Brother in front of the light</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.18s" onclick="openLightbox(this)">
-                <img src="./images/image6.jpg" alt="Photo 6">
-                <div class="photo-caption"><p><i class="fas fa-car mr-1"></i> Car Moving (Stopped in Motion)</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.21s" onclick="openLightbox(this)">
-                <img src="./images/image7.jpg" alt="Photo 7">
-                <div class="photo-caption"><p><i class="fas fa-user mr-1"></i> My Brother on Phone</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.24s" onclick="openLightbox(this)">
-                <img src="./images/image8.jpg" alt="Photo 8">
-                <div class="photo-caption"><p><i class="fas fa-water mr-1"></i> Lakeshore</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.27s" onclick="openLightbox(this)">
-                <img src="./images/image9.jpg" alt="Photo 9">
-                <div class="photo-caption"><p><i class="fas fa-school mr-1"></i> HDR — NORA FRANCES HENDERSON school</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.30s" onclick="openLightbox(this)">
-                <img src="image10.JPG" alt="Photo 10">
-                <div class="photo-caption"><p><i class="fas fa-flag mr-1"></i> Free Palestine!</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.33s" onclick="openLightbox(this)">
-                <img src="image11.jpg" alt="Photo 11">
-                <div class="photo-caption"><p><i class="fas fa-music mr-1"></i> Guitar Player</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.36s" onclick="openLightbox(this)">
-                <img src="./images/image12.JPG" alt="Photo 12">
-                <div class="photo-caption"><p><i class="fas fa-vote-yea mr-1"></i> Saltfleet — Salam El Dada</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.39s" onclick="openLightbox(this)">
-                <img src="image13.JPG" alt="Photo 13">
-                <div class="photo-caption"><p><i class="fas fa-water mr-1"></i> Lakeshore</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.42s" onclick="openLightbox(this)">
-                <img src="./images/image14.jpeg" alt="Photo 14">
-                <div class="photo-caption"><p><i class="fas fa-leaf mr-1"></i> Macro — A Tree Dancing</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.45s" onclick="openLightbox(this)">
-                <img src="./images/image15.JPG" alt="Photo 15">
-                <div class="photo-caption"><p><i class="fas fa-eye mr-1"></i> Something is up</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.48s" onclick="openLightbox(this)">
-                <img src="./images/image16.JPEG" alt="Photo 16">
-                <div class="photo-caption"><p><i class="fas fa-phone mr-1"></i> Ring ring</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.51s" onclick="openLightbox(this)">
-                <img src="./images/image17.jpg" alt="Photo 17">
-                <div class="photo-caption"><p><i class="fas fa-search mr-1"></i> Someone is down there</p></div>
-            </div>
-            <div class="photo-card reveal" style="transition-delay:0.54s" onclick="openLightbox(this)">
-                <img src="./images/image18.JPG" alt="Photo 18">
-                <div class="photo-caption"><p><i class="fas fa-flag mr-1"></i> Free Palestine! (2)</p></div>
-            </div>
+        <!-- ════════════════════════ GALLERY GRID ════════════════════════ -->
+        <section class="max-w-5xl mx-auto px-6 pb-24">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="photo-gallery">
 
-        </div>
-    </section>
+                <!-- 1 -->
+                <div class="photo-card" data-category="portraits" data-src="./images/image1.jpg" data-caption="My first Professional Photo">
+                    <img src="./images/image1.jpg" alt="My first Professional Photo" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-camera mr-1"></i> My first Professional Photo</p></div>
+                </div>
 
-    <!-- Lightbox -->
+                <!-- 2 -->
+                <div class="photo-card" data-category="animals" data-src="./images/image2.jpg" data-caption="My Cat under the blanket">
+                    <img src="./images/image2.jpg" alt="My Cat under the blanket" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-paw mr-1"></i> My Cat under the blanket</p></div>
+                </div>
+
+                <!-- 3 -->
+                <div class="photo-card" data-category="automotive" data-src="./images/image3.jpg" data-caption="Rolls Royce in a school garage">
+                    <img src="./images/image3.jpg" alt="Rolls Royce in a school garage" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-car mr-1"></i> Rolls Royce in a school garage</p></div>
+                </div>
+
+                <!-- 4 -->
+                <div class="photo-card" data-category="animals" data-src="./images/image4.jpg" data-caption="My Cat Again">
+                    <img src="./images/image4.jpg" alt="My Cat Again" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-paw mr-1"></i> My Cat Again</p></div>
+                </div>
+
+                <!-- 5 -->
+                <div class="photo-card" data-category="portraits" data-src="./images/image5.jpg" data-caption="My Brother in front of the light">
+                    <img src="./images/image5.jpg" alt="My Brother in front of the light" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-user mr-1"></i> My Brother in front of the light</p></div>
+                </div>
+
+                <!-- 6 -->
+                <div class="photo-card" data-category="automotive" data-src="./images/image6.jpg" data-caption="Car Moving (Stopped in Motion)">
+                    <img src="./images/image6.jpg" alt="Car Moving (Stopped in Motion)" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-car mr-1"></i> Car Moving (Stopped in Motion)</p></div>
+                </div>
+
+                <!-- 7 -->
+                <div class="photo-card" data-category="portraits" data-src="./images/image7.jpg" data-caption="My Brother on Phone">
+                    <img src="./images/image7.jpg" alt="My Brother on Phone" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-user mr-1"></i> My Brother on Phone</p></div>
+                </div>
+
+                <!-- 8 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image8.jpg" data-caption="Lakeshore Waterline">
+                    <img src="./images/image8.jpg" alt="Lakeshore Waterline" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-water mr-1"></i> Lakeshore Waterline</p></div>
+                </div>
+
+                <!-- 9 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image9.jpg" data-caption="Sunset on the Lake">
+                    <img src="./images/image9.jpg" alt="Sunset on the Lake" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-sun mr-1"></i> Sunset on the Lake</p></div>
+                </div>
+
+                <!-- 10 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image10.JPG" data-caption="City Sky &amp; Clouds">
+                    <img src="./images/image10.JPG" alt="City Sky &amp; Clouds" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-cloud mr-1"></i> City Sky &amp; Clouds</p></div>
+                </div>
+
+                <!-- 11 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image11.jpg" data-caption="Greenery &amp; Forest Landscape">
+                    <img src="./images/image11.jpg" alt="Greenery &amp; Forest Landscape" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-tree mr-1"></i> Greenery &amp; Forest Landscape</p></div>
+                </div>
+
+                <!-- 12 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image12.JPG" data-caption="Night Atmosphere">
+                    <img src="./images/image12.JPG" alt="Night Atmosphere" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-moon mr-1"></i> Night Atmosphere</p></div>
+                </div>
+
+                <!-- 13 -->
+                <div class="photo-card" data-category="automotive" data-src="./images/image13.JPG" data-caption="Automotive Wheel &amp; Rotor Detail">
+                    <img src="./images/image13.JPG" alt="Automotive Wheel &amp; Rotor Detail" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-car-side mr-1"></i> Automotive Detail</p></div>
+                </div>
+
+                <!-- 14 -->
+                <div class="photo-card" data-category="animals" data-src="./images/image14.jpeg" data-caption="Cat Close-up Portrait">
+                    <img src="./images/image14.jpeg" alt="Cat Close-up Portrait" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-cat mr-1"></i> Cat Close-up Portrait</p></div>
+                </div>
+
+                <!-- 15 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image15.JPG" data-caption="Outdoor Scenery">
+                    <img src="./images/image15.JPG" alt="Outdoor Scenery" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-mountain mr-1"></i> Outdoor Scenery</p></div>
+                </div>
+
+                <!-- 16 -->
+                <div class="photo-card" data-category="portraits" data-src="./images/image16.JPEG" data-caption="Candid Portrait">
+                    <img src="./images/image16.JPEG" alt="Candid Portrait" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-user-tag mr-1"></i> Candid Portrait</p></div>
+                </div>
+
+                <!-- 17 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image17.jpg" data-caption="Evening Water Reflections">
+                    <img src="./images/image17.jpg" alt="Evening Water Reflections" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-water mr-1"></i> Evening Water Reflections</p></div>
+                </div>
+
+                <!-- 18 -->
+                <div class="photo-card" data-category="nature" data-src="./images/image18.JPG" data-caption="Open Horizon">
+                    <img src="./images/image18.JPG" alt="Open Horizon" loading="lazy">
+                    <div class="photo-overlay"><p class="text-xs text-white font-medium"><i class="fas fa-compass mr-1"></i> Open Horizon</p></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ════════════════════════ LIGHTBOX MODAL ════════════════════════ -->
     <div id="lightbox">
-        <button id="lightbox-close" onclick="closeLightbox()">&times;</button>
-        <img id="lightbox-img" src="" alt="Full size photo">
-        <div id="lightbox-caption"></div>
+        <button class="lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-arrow lightbox-prev" id="lightbox-prev-btn" aria-label="Previous photo">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-arrow lightbox-next" id="lightbox-next-btn" aria-label="Next photo">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-wrap">
+            <img id="lightbox-img" src="" alt="Full view">
+            <div id="lightbox-caption"></div>
+        </div>
     </div>
 
-    <!-- FOOTER -->
-    <footer class="relative z-10 w-full border-t border-white/5 py-8 px-6 mt-auto">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="mono text-white/30 text-sm">&lt;YA/&gt; &copy; 2025 Yousef Abdelsalam</div>
-            <div class="flex flex-wrap gap-6 text-sm text-white/45 justify-center">
-                <a href="./index.html"   class="hover:text-white transition">Home</a>
-                <a href="./about.html"   class="hover:text-white transition">About</a>
+    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-400 flex items-center gap-2">
+                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
+                <span>&copy; 2026 Yousef Abdelsalam</span>
+            </div>
+            <div class="flex items-center gap-5 text-sm text-slate-400">
+                <a href="./about.html" class="hover:text-white transition">About</a>
                 <a href="./Project.html" class="hover:text-white transition">Projects</a>
-                <a href="./html.html"    class="hover:text-white transition">Resume</a>
-                <a href="https://www.instagram.com/yousef_photography_2862" target="_blank" class="hover:text-white transition">Instagram</a>
+                <a href="./html.html" class="hover:text-white transition">Resume</a>
+                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
 
+    <script src="assets/js/main.js"></script>
     <script>
-        // Nav
-        const toggle = document.getElementById('nav-toggle');
-        const mobile = document.getElementById('nav-mobile');
-        if (toggle) toggle.addEventListener('click', () => mobile.classList.toggle('hidden'));
-        const path = window.location.pathname;
-        document.querySelectorAll('.nav-link').forEach(a => {
-            const href = a.getAttribute('href').replace('./', '');
-            if (path.endsWith(href)) a.classList.add('nav-active', 'font-semibold');
+        // ── Photography Gallery Filtering & Lightbox ──────────────────
+        const filterButtons = document.querySelectorAll('#photo-filter-container .filter-btn');
+        const photoCards = Array.from(document.querySelectorAll('.photo-card'));
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close-btn');
+        const prevBtn = document.getElementById('lightbox-prev-btn');
+        const nextBtn = document.getElementById('lightbox-next-btn');
+
+        let currentCategory = 'all';
+        let visibleCards = [...photoCards];
+        let currentIndex = 0;
+
+        function updateGalleryFilter() {
+            visibleCards = [];
+            photoCards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                if (currentCategory === 'all' || cat === currentCategory) {
+                    card.style.display = 'block';
+                    visibleCards.push(card);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-photo-filter');
+                updateGalleryFilter();
+            });
         });
 
-        // Scroll reveal
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.05 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        function showLightbox(index) {
+            if (visibleCards.length === 0) return;
+            currentIndex = (index + visibleCards.length) % visibleCards.length;
+            const card = visibleCards[currentIndex];
+            const src = card.getAttribute('data-src');
+            const caption = card.getAttribute('data-caption');
 
-        // Lightbox
-        function openLightbox(card) {
-            const img = card.querySelector('img');
-            const caption = card.querySelector('.photo-caption p');
-            document.getElementById('lightbox-img').src = img.src;
-            document.getElementById('lightbox-img').alt = img.alt;
-            document.getElementById('lightbox-caption').textContent = caption ? caption.textContent.trim() : '';
-            document.getElementById('lightbox').classList.add('open');
+            lightboxImg.src = src;
+            lightboxCaption.textContent = `${caption} (${currentIndex + 1} of ${visibleCards.length})`;
+            lightbox.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
+
         function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('open');
+            lightbox.classList.remove('open');
             document.body.style.overflow = '';
         }
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if (e.target === this) closeLightbox();
+
+        photoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const index = visibleCards.indexOf(card);
+                if (index !== -1) showLightbox(index);
+            });
         });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+        closeBtn.addEventListener('click', closeLightbox);
+        prevBtn.addEventListener('click', () => showLightbox(currentIndex - 1));
+        nextBtn.addEventListener('click', () => showLightbox(currentIndex + 1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showLightbox(currentIndex - 1);
+            if (e.key === 'ArrowRight') showLightbox(currentIndex + 1);
+        });
     </script>
 </body>
 </html>
