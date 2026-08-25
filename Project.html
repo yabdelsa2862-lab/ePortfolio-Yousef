@@ -84,7 +84,7 @@
 
                 <!-- Category Filter Buttons -->
                 <div class="flex flex-wrap gap-1.5" id="filter-container">
-                    <button class="filter-btn active" data-filter="all">All (<span id="count-all">14</span>)</button>
+                    <button class="filter-btn active" data-filter="all">All (<span id="count-all">15</span>)</button>
                     <button class="filter-btn" data-filter="mobile">iOS &amp; Mobile</button>
                     <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
                     <button class="filter-btn" data-filter="gamedev">Game Dev</button>
@@ -98,7 +98,48 @@
         <section class="max-w-5xl mx-auto px-6 pb-24">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
 
-                <!-- 1. Fashionista -->
+                <!-- 1. DevHub — iOS 26 App -->
+                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile ai systems" id="devhub">
+                    <div class="h-44 bg-gradient-to-br from-blue-950/80 via-indigo-950/60 to-slate-900 flex items-center justify-center border-b border-white/5 relative overflow-hidden group">
+                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="text-center relative z-10">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600/30 to-indigo-500/20 border border-blue-400/30 text-blue-400 flex items-center justify-center mx-auto mb-2 text-2xl shadow-lg backdrop-blur-md">
+                                <i class="fab fa-apple"></i>
+                            </div>
+                            <p class="font-mono text-xs text-blue-300 font-medium">SwiftUI · iOS 26 Liquid Glass</p>
+                        </div>
+                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 backdrop-blur-md">
+                            iOS 26 · Claude SSE
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-xl font-bold text-white">DevHub &mdash; iOS 26 App</h2>
+                                <span class="tag tag-blue">iOS App</span>
+                            </div>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                A native SwiftUI app for iOS 26 with Liquid Glass UI (<code class="text-xs text-blue-300">MeshGradient</code>, <code class="text-xs text-blue-300">.ultraThinMaterial</code>). Integrates real-time Anthropic Claude API streaming with adaptive thinking, GitHub REST v3 endpoints, and hardware Keychain security.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="tag">SwiftUI</span>
+                                <span class="tag">iOS 26</span>
+                                <span class="tag">Claude API (SSE)</span>
+                                <span class="tag">GitHub API</span>
+                                <span class="tag">Keychain Security</span>
+                                <span class="tag">Liquid Glass</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-white/5">
+                            <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-400/20 text-blue-300 inline-flex items-center gap-2">
+                                <i class="fas fa-hammer"></i> In Active Development &bull; Private Repository
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Fashionista -->
                 <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile ai" id="fashionista">
                     <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
                         <img src="./images/Fashionista.JPEG" alt="Fashionista iOS App" class="w-full h-full object-cover">
@@ -123,14 +164,10 @@
                                 <span class="tag">iOS</span>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                            <a href="https://github.com/YousefNazmi-hackathon/Fashionista---Official/archive/refs/heads/main.zip" 
-                               class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Fashionista Source', true)">
-                                <i class="fas fa-download"></i> Download Source (Mac)
-                            </a>
+                        <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-white/5">
+                            <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-400/20 text-purple-300 inline-flex items-center gap-2">
+                                <i class="fas fa-code-branch"></i> In Active Development &bull; Private Repository
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -161,10 +198,13 @@
                                 <span class="tag">Privacy Architecture</span>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-white/5">
                             <a href="https://github.com/yabdelsa2862-lab/Privacy-Policy-DiettrackeriOSAPP" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
                                 <i class="fab fa-github"></i> Policy &amp; Docs
                             </a>
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 inline-flex items-center gap-1.5">
+                                <i class="fas fa-hammer"></i> In Active Development
+                            </span>
                         </div>
                     </div>
                 </div>
