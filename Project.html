@@ -3,723 +3,440 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Yousef Abdelsalam · Software Engineering</title>
-    <meta name="description" content="Explore software projects, game engines, mobile apps, robotics code, and machine learning models built by Yousef Abdelsalam.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Projects · Yousef Abdelsalam</title>
+    <meta name="description" content="iOS apps, game engines, robotics code and machine learning projects by Yousef Abdelsalam.">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
-    <div class="ambient-bg"></div>
-    <div class="grid-pattern"></div>
-
-    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
-    <header class="navbar-container">
-        <nav class="navbar">
-            <a href="./index.html" class="nav-brand">
-                <span class="text-blue-400">&lt;YA/&gt;</span>
-                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
-            </a>
-
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-
-            <ul class="hidden md:flex nav-links">
-                <li class="nav-item"><a href="./index.html">Home</a></li>
-                <li class="nav-item"><a href="./about.html">About</a></li>
-                <li class="nav-item"><a href="./Project.html" class="active">Projects</a></li>
-                <li class="nav-item"><a href="./html.html">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html">Photography</a></li>
-            </ul>
-
-            <div class="hidden md:flex items-center gap-3">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
-                    <i class="fab fa-github"></i>
-                </a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="./index.html" class="brand">Yousef Abdelsalam</a>
+            <nav class="nav" aria-label="Main">
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+            </nav>
+            <div class="header-actions">
+                <a class="icon-btn" href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><i data-icon="github"></i></a>
+                <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><i data-icon="moon" class="icon-moon"></i><i data-icon="sun" class="icon-sun"></i></button>
+                <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
             </div>
-        </nav>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
-            <ul class="flex flex-col gap-1">
-                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
-                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
-                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
-                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
-                <li class="pt-2 border-t border-white/10 mt-1">
-                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
-                        <i class="fab fa-github"></i> GitHub Profile
-                    </a>
-                </li>
-            </ul>
         </div>
     </header>
 
-    <!-- ════════════════════════════════ HEADER & FILTERS ════════════════════════════════ -->
-    <main class="relative z-10 flex-1">
-        <section class="max-w-5xl mx-auto px-6 pt-36 pb-8">
-            <div class="mb-3">
-                <span class="section-tag">// Engineering Portfolio</span>
+    <main>
+        <div class="wrap">
+            <section class="page-head enter">
+                <p class="eyebrow">Projects</p>
+                <h1 class="page-title">Everything I've built</h1>
+                <p class="lede">iOS apps, reinforcement learning agents, game engines, robotics code and a few systems design pieces.</p>
+
+                <div class="toolbar">
+                    <label class="search">
+                        <i data-icon="search"></i>
+                        <input type="search" id="project-search" class="input" placeholder="Search" aria-label="Search projects">
+                    </label>
+                    <div class="segmented" id="filters" role="group" aria-label="Filter by category">
+                        <button type="button" data-filter="all" aria-pressed="true">All<span class="count" id="count-all"></span></button>
+                        <button type="button" data-filter="mobile" aria-pressed="false">iOS</button>
+                        <button type="button" data-filter="ai" aria-pressed="false">AI and ML</button>
+                        <button type="button" data-filter="gamedev" aria-pressed="false">Games</button>
+                        <button type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
+                        <button type="button" data-filter="systems" aria-pressed="false">Systems</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current work -->
+            <section id="current">
+                <div class="section-head">
+                    <h2 class="section-title">Current work</h2>
+                </div>
+                <div class="entries">
+
+                    <article class="entry project" id="devhub" data-category="mobile ai systems">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">2026 · iOS app</span>
+                            <span class="stack">Private repo</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">DevHub</h3>
+                            <p>A developer workspace for iOS 26, built in SwiftUI with Liquid Glass (<code>MeshGradient</code>, <code>.ultraThinMaterial</code>). It streams Claude responses over SSE with adaptive thinking, browses repositories through the GitHub REST v3 API and keeps credentials in the hardware Keychain.</p>
+                            <p class="stack">SwiftUI · iOS 26 · Claude API (SSE) · GitHub API · Keychain</p>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="fashionista" data-category="mobile ai">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">2024 · iOS app</span>
+                            <span class="stack">Private repo</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Fashionista</h3>
+                            <p>An on-device style coach. CoreML recognises garments in real time, and a locally hosted Gemma 2 2B model running through MediaPipe Tasks GenAI gives advice. It works fully offline, so nothing leaves the phone.</p>
+                            <p class="stack">Swift · CoreML · Gemma 2 2B · MediaPipe</p>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/Fashionista.JPEG" alt="Fashionista welcome screen" loading="lazy" style="object-position: 50% 40%">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="diet-tracker" data-category="mobile">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">iOS app</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Diet Tracker</h3>
+                            <p>A nutrition and macro tracker that stores every entry locally with Core Data, designed so personal data stays on the device.</p>
+                            <p class="stack">Swift · SwiftUI · Core Data</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/Privacy-Policy-DiettrackeriOSAPP" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Privacy policy and docs</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Earlier work -->
+            <details class="disclosure" id="earlier" style="margin-top: 48px">
+                <summary>
+                    Earlier work <span class="count" id="earlier-count">13 projects</span>
+                    <i data-icon="chevron-down" class="chev"></i>
+                </summary>
+                <div class="entries">
+
+                    <article class="entry project" id="space-shooter" data-category="gamedev">
+                        <div class="entry-meta">
+                            <span class="status">1st place</span>
+                            <span class="stack">2024 · Hammer Hacks</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Space Shooter</h3>
+                            <p>Built in 24 hours and awarded 1st place at Hammer Hacks 2024. WASD movement, enemy waves, particle explosions and a WebAssembly build that runs in the browser.</p>
+                            <p class="stack">Unity · C# · WebAssembly · physics</p>
+                            <div class="entry-actions">
+                                <a href="./UnityGame.html" class="btn btn-sm btn-secondary"><i data-icon="play"></i> Play in browser</a>
+                                <a href="SpaceShooter.7z" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Space Shooter build')"><i data-icon="download"></i> Build (.7z)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/MainMenu.png" alt="Space Shooter main menu" loading="lazy">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="ai-snake" data-category="ai gamedev">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · ML</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">AI Snake</h3>
+                            <p>A reinforcement learning agent that learns Snake from zero prior knowledge, using Deep Q-Learning with reward penalties and the Bellman equation.</p>
+                            <p class="stack">Python · Pygame · Q-Learning · neural networks</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/AI-Snake-Grd11" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                                <a href="https://github.com/yabdelsa2862-lab/Ai-Snake/releases/download/Ai_Snake/SnakeAI.7z" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'AI Snake build')"><i data-icon="download"></i> Build (.7z)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb is-pixel">
+                            <img src="./images/ai.gif" alt="The Snake agent playing during training" loading="lazy">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="ai-snake-r" data-category="ai systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · ML</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">AI Snake in R</h3>
+                            <p>The Snake agent reimplemented in R to evaluate it statistically: survival metrics, how reward converges and charts of performance over time.</p>
+                            <p class="stack">R · statistical modelling · reinforcement learning</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                                <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R/archive/refs/heads/main.zip" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'AI Snake R source')"><i data-icon="download"></i> Source (.zip)</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="clawbot" data-category="robotics">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · robotics</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Autonomous clawbot</h3>
+                            <p>Firmware for a VEX V5 clawbot that finds and picks up objects on its own, steering with optical shaft encoders, bumper switches and an ultrasonic rangefinder.</p>
+                            <p class="stack">C++ · Python · VEX V5 · sensor fusion</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                                <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot/archive/refs/heads/main.zip" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Clawbot code')"><i data-icon="download"></i> Code (.zip)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/clawbot.jpg" alt="The VEX V5 clawbot" loading="lazy" style="object-position: 50% 60%">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="negus" data-category="robotics systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · robotics</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Negus's Room navigation</h3>
+                            <p>A pathfinding routine that maps and navigates a simulated classroom using sensor feedback and dead reckoning.</p>
+                            <p class="stack">VEXcode · C++ and Python · grid traversal</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/Negus-s-room" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="modeler" data-category="systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · graphics</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">3D modeler and wireframe engine</h3>
+                            <p>Projects 3D vertices onto a 2D screen and renders wireframe meshes, with rotation, scaling and translation done as matrix transforms.</p>
+                            <p class="stack">Python · linear algebra · 3D projection</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/3D-Modeler" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="logic-gates" data-category="systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">2024 · systems</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Logic gates simulator</h3>
+                            <p>Simulates digital circuits built from AND, OR, NOT, XOR and NAND gates, checking truth tables and how signals propagate.</p>
+                            <p class="stack">Boolean logic · digital circuits · computer architecture</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/Logic-Gates" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="bowling" data-category="gamedev">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">Game</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">3D bowling</h3>
+                            <p>A bowling simulation with rigid-body physics, pin collisions, ball spin and standard frame-by-frame scoring.</p>
+                            <p class="stack">Unity · C# · rigid-body physics</p>
+                            <div class="entry-actions">
+                                <a href="Bowling.7z" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Bowling build')"><i data-icon="download"></i> Build (.7z)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/bowling.png" alt="Bowling lane and pins in Unity" loading="lazy">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="pong" data-category="gamedev">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">Game · in browser</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Pong</h3>
+                            <p>Pong in plain JavaScript on an HTML5 canvas with no frameworks, with paddle-angle physics and an AI opponent at three difficulty levels.</p>
+                            <p class="stack">JavaScript · HTML5 Canvas · game loop</p>
+                            <div class="entry-actions">
+                                <a href="./pong.html" class="btn btn-sm btn-secondary"><i data-icon="play"></i> Play</a>
+                                <a href="https://github.com/yabdelsa2862-lab/Pong/releases/download/python/PONG.PYTHON.7z" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Python Pong build')"><i data-icon="download"></i> Python edition</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb is-pixel">
+                            <img src="./images/pong.png" alt="Pong game screen" loading="lazy">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="platformer" data-category="gamedev">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">Game</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Platformer engine</h3>
+                            <p>A 2D platformer engine written from scratch in Pygame, with tile-based levels, jump velocity curves, collision boundaries and enemy logic.</p>
+                            <p class="stack">Python · Pygame · tile maps</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/Platformer" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary"><i data-icon="github"></i> Repository</a>
+                                <a href="https://github.com/yabdelsa2862-lab/Platformer/archive/refs/heads/main.zip" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Platformer source')"><i data-icon="download"></i> Source (.zip)</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="flappy" data-category="gamedev">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">Game</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Flappy Bird clone</h3>
+                            <p>Flappy Bird in Pygame with sprite animation states, gravity, bounding-box collisions and score tracking.</p>
+                            <p class="stack">Python · Pygame · sprite animation</p>
+                            <div class="entry-actions">
+                                <a href="FlappyBird.7z" class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Flappy Bird build')"><i data-icon="download"></i> Build (.7z)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/flappy-bird.jpg" alt="Flappy Bird clone gameplay" loading="lazy">
+                        </figure>
+                    </article>
+
+                    <article class="entry project" id="pacman-dfd" data-category="systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">System design</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Pac-Man data flow diagrams</h3>
+                            <p>A multi-level data flow diagram of Pac-Man's subsystems: score logging stores, entity collision checks and ghost AI state transitions.</p>
+                            <p class="stack">DFD · state machines · system design</p>
+                            <div class="entry-actions">
+                                <a href="./assets/DFD.pdf" target="_blank" class="btn btn-sm btn-secondary"><i data-icon="file"></i> View PDF</a>
+                                <a href="./assets/DFD.pdf" download class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Pac-Man DFD')"><i data-icon="download"></i> Download</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry project" id="careers" data-category="ai systems">
+                        <div class="entry-meta">
+                            <span class="status">Shipped</span>
+                            <span class="stack">Research</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">AI and ML careers research</h3>
+                            <p>A presentation on the mathematical foundations of machine learning engineering, how it pays, and how automation is changing software work.</p>
+                            <p class="stack">Research · slide deck · video</p>
+                            <div class="entry-actions">
+                                <a href="./assets/Careers.pptx" download class="btn btn-sm btn-secondary" onclick="handleDownload(event, 'Careers presentation')"><i data-icon="download"></i> Slides (.pptx, 5 MB)</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <video src="./assets/Careers.mp4" poster="./images/ai-careers.png" muted loop playsinline preload="none" aria-label="Preview of the careers presentation, plays on hover" class="hover-play"></video>
+                        </figure>
+                    </article>
+
+                </div>
+            </details>
+
+            <div id="no-results" class="empty" hidden>
+                <p>No projects match that search</p>
+                <button type="button" class="btn btn-sm btn-secondary" id="clear-filters" style="margin-top: 16px">Clear search and filters</button>
             </div>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-                Projects &amp; Repositories
-            </h1>
-            <p class="text-slate-400 text-base max-w-2xl mb-8">
-                A complete directory of everything I've built — native iOS applications, reinforcement learning agents, game engines, autonomous robotics, and systems architecture.
-            </p>
-
-            <!-- Search & Filters Bar -->
-            <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center pt-6 border-t border-white/10">
-                <!-- Search Input -->
-                <div class="relative flex-1 max-w-md">
-                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                    <input type="text" id="project-search" placeholder="Search by name, technology, or keyword..."
-                           class="w-full bg-[#0a0e17] border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition">
-                </div>
-
-                <!-- Category Filter Buttons -->
-                <div class="flex flex-wrap gap-1.5" id="filter-container">
-                    <button class="filter-btn active" data-filter="all">All (<span id="count-all">15</span>)</button>
-                    <button class="filter-btn" data-filter="mobile">iOS &amp; Mobile</button>
-                    <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
-                    <button class="filter-btn" data-filter="gamedev">Game Dev</button>
-                    <button class="filter-btn" data-filter="robotics">Robotics</button>
-                    <button class="filter-btn" data-filter="systems">Systems &amp; Tools</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ════════════════════════════════ PROJECTS GRID ════════════════════════════════ -->
-        <section class="max-w-5xl mx-auto px-6 pb-24">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
-
-                <!-- 1. DevHub — iOS 26 App -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile ai systems" id="devhub">
-                    <div class="h-44 bg-gradient-to-br from-blue-950/80 via-indigo-950/60 to-slate-900 flex items-center justify-center border-b border-white/5 relative overflow-hidden group">
-                        <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                        <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                        <div class="text-center relative z-10">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600/30 to-indigo-500/20 border border-blue-400/30 text-blue-400 flex items-center justify-center mx-auto mb-2 text-2xl shadow-lg backdrop-blur-md">
-                                <i class="fab fa-apple"></i>
-                            </div>
-                            <p class="font-mono text-xs text-blue-300 font-medium">SwiftUI · iOS 26 Liquid Glass</p>
-                        </div>
-                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 backdrop-blur-md">
-                            iOS 26 · Claude SSE
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">DevHub &mdash; iOS 26 App</h2>
-                                <span class="tag tag-blue">iOS App</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                A native SwiftUI app for iOS 26 with Liquid Glass UI (<code class="text-xs text-blue-300">MeshGradient</code>, <code class="text-xs text-blue-300">.ultraThinMaterial</code>). Integrates real-time Anthropic Claude API streaming with adaptive thinking, GitHub REST v3 endpoints, and hardware Keychain security.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">SwiftUI</span>
-                                <span class="tag">iOS 26</span>
-                                <span class="tag">Claude API (SSE)</span>
-                                <span class="tag">GitHub API</span>
-                                <span class="tag">Keychain Security</span>
-                                <span class="tag">Liquid Glass</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-white/5">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-400/20 text-blue-300 inline-flex items-center gap-2">
-                                <i class="fas fa-hammer"></i> In Active Development &bull; Private Repository
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Fashionista -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile ai" id="fashionista">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
-                        <img src="./images/Fashionista.JPEG" alt="Fashionista iOS App" class="w-full h-full object-cover">
-                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-black/70 border border-white/10 text-purple-300">
-                            Swift · CoreML
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Fashionista</h2>
-                                <span class="tag tag-purple">iOS App</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                On-device AI style coach combining CoreML for real-time garment recognition with a locally hosted Gemma 2-2B LLM via MediaPipe Tasks GenAI. Runs completely offline for privacy.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Swift</span>
-                                <span class="tag">CoreML</span>
-                                <span class="tag">Gemma 2 LLM</span>
-                                <span class="tag">MediaPipe</span>
-                                <span class="tag">iOS</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-white/5">
-                            <span class="text-xs font-mono px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-400/20 text-purple-300 inline-flex items-center gap-2">
-                                <i class="fas fa-code-branch"></i> In Active Development &bull; Private Repository
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Diet Tracker iOS App -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="mobile">
-                    <div class="h-44 bg-gradient-to-br from-emerald-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-heart-pulse"></i>
-                            </div>
-                            <p class="font-mono text-xs text-emerald-400">iOS Health &amp; Nutrition</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Diet Tracker iOS</h2>
-                                <span class="tag tag-emerald">iOS App</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                A native iOS nutrition and macro-nutrient tracking app engineered with local CoreData persistence and strict on-device data privacy architecture.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Swift</span>
-                                <span class="tag">SwiftUI</span>
-                                <span class="tag">CoreData</span>
-                                <span class="tag">Privacy Architecture</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/Privacy-Policy-DiettrackeriOSAPP" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Policy &amp; Docs
-                            </a>
-                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 inline-flex items-center gap-1.5">
-                                <i class="fas fa-hammer"></i> In Active Development
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. AI Snake (Python Reinforcement Learning) -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="ai gamedev">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
-                        <img src="./images/ai.gif" alt="AI Snake Training" class="w-full h-full object-cover">
-                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-black/70 border border-white/10 text-emerald-300">
-                            Deep Q-Learning
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">AI Snake (Python RL)</h2>
-                                <span class="tag tag-emerald">Machine Learning</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                A reinforcement learning model that learns optimal game strategies from zero prior knowledge through Deep Q-Learning state spaces, reward penalties, and bellman equations.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Python</span>
-                                <span class="tag">Pygame</span>
-                                <span class="tag">Q-Learning</span>
-                                <span class="tag">Neural Networks</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/AI-Snake-Grd11" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                            <a href="https://github.com/yabdelsa2862-lab/Ai-Snake/releases/download/Ai_Snake/SnakeAI.7z" class="btn btn-emerald btn-sm"
-                               onclick="handleDownload(event, 'AI Snake Python Build')">
-                                <i class="fas fa-download"></i> Download Build (.7z)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. AI Snake in R -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="ai systems">
-                    <div class="h-44 bg-gradient-to-br from-violet-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <p class="font-mono text-xs text-purple-400">Statistical RL in R</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">AI Snake in R</h2>
-                                <span class="tag tag-purple">Statistical ML</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Reimplementation of Snake AI algorithms in R, focusing on statistical evaluation of survival metrics, reward convergence distributions, and performance visualization.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">R Language</span>
-                                <span class="tag">Statistical Modeling</span>
-                                <span class="tag">Reinforcement Learning</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                            <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
-                               onclick="handleDownload(event, 'AI Snake R Source')">
-                                <i class="fas fa-download"></i> Download Source (.zip)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Hammer Hacks 2024 Winner & Unity Space Shooter -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
-                        <img src="./images/MainMenu.png" alt="Unity Game Menu" class="w-full h-full object-cover">
-                        <span class="absolute top-3 right-3 text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/80 text-black font-bold">
-                            🏆 1st Place Winner
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Unity Space Shooter &amp; Hackathon Game</h2>
-                                <span class="tag tag-amber">Hackathon Winner</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Built in 24 hours to win 1st Place at Hammer Hacks 2024. Features responsive WASD controls, enemy AI wave spawning, particle explosions, and WebAssembly browser support.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Unity 3D</span>
-                                <span class="tag">C#</span>
-                                <span class="tag">WebAssembly</span>
-                                <span class="tag">Physics</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="./UnityGame.html" class="btn btn-primary btn-sm">
-                                <i class="fas fa-play"></i> Play in Browser
-                            </a>
-                            <a href="SpaceShooter.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Space Shooter Game Build')">
-                                <i class="fas fa-download"></i> Download Build (.7z)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Unity 3D Bowling -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
-                        <img src="./images/bowling.png" alt="Unity 3D Bowling" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Unity 3D Bowling</h2>
-                                <span class="tag tag-blue">3D Game</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Complete 3D bowling simulation in Unity with rigid-body physics, pin collision impulse mathematics, ball spin trajectory mechanics, and standard frame-by-frame scoring.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Unity</span>
-                                <span class="tag">C#</span>
-                                <span class="tag">RigidBody Physics</span>
-                                <span class="tag">3D Mathematics</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="Bowling.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Bowling Game Build')">
-                                <i class="fas fa-download"></i> Download Standalone Build (.7z)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 7. In-Browser Canvas Pong -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
-                        <img src="./images/pong.png" alt="Pong Canvas Game" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Pong Arcade Engine</h2>
-                                <span class="tag tag-blue">Playable In Browser</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Handcrafted classic Pong rebuilt using pure HTML5 Canvas and JavaScript with zero external frameworks. Features dynamic paddle collision physics and reactive AI opponent.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">JavaScript</span>
-                                <span class="tag">HTML5 Canvas</span>
-                                <span class="tag">Game Loop Logic</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="./pong.html" class="btn btn-primary btn-sm">
-                                <i class="fas fa-play"></i> Play Game Now
-                            </a>
-                            <a href="https://github.com/yabdelsa2862-lab/Pong/releases/download/python/PONG.PYTHON.7z" class="btn btn-secondary btn-sm"
-                               onclick="handleDownload(event, 'Python Pong Build')">
-                                <i class="fas fa-download"></i> Python Edition
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 8. Mario Platformer -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
-                    <div class="h-44 bg-gradient-to-br from-blue-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-gamepad"></i>
-                            </div>
-                            <p class="font-mono text-xs text-red-400">Python Platformer Engine</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Mario Platformer Engine</h2>
-                                <span class="tag tag-blue">Python Game</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Custom 2D platformer engine built from scratch in Python and Pygame featuring tile-based level rendering, jump velocity curves, collision boundaries, and enemy logic.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Python</span>
-                                <span class="tag">Pygame</span>
-                                <span class="tag">Tile Mapping</span>
-                                <span class="tag">Physics</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/Platformer" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                            <a href="https://github.com/yabdelsa2862-lab/Platformer/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
-                               onclick="handleDownload(event, 'Mario Platformer Source')">
-                                <i class="fas fa-download"></i> Download Source (.zip)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 9. Flappy Bird Clone -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="gamedev">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
-                        <img src="./images/flappy-bird.jpg" alt="Flappy Bird Pygame" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Flappy Bird Clone</h2>
-                                <span class="tag tag-blue">Python Game</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Faithful recreation of Flappy Bird in Python and Pygame featuring sprite animation states, gravity physics, precision bounding-box collision detection, and score tracking.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Python</span>
-                                <span class="tag">Pygame</span>
-                                <span class="tag">Sprite Animation</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="FlappyBird.7z" class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Flappy Bird Game Build')">
-                                <i class="fas fa-download"></i> Download Standalone Build (.7z)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 10. VEXcode Autonomous Clawbot -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="robotics">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5">
-                        <img src="./images/clawbot.jpg" alt="VEXcode Clawbot" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">VEXcode Autonomous Clawbot</h2>
-                                <span class="tag tag-blue">Robotics &amp; Embedded</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Robotics firmware coordinating autonomous object retrieval and precision steering. Integrates optical shaft encoders, bumper switches, and ultrasonic sensors.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">C++</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">VEX V5</span>
-                                <span class="tag">Sensor Fusion</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                            <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot/archive/refs/heads/main.zip" class="btn btn-emerald btn-sm"
-                               onclick="handleDownload(event, 'Clawbot Code')">
-                                <i class="fas fa-download"></i> Download Code (.zip)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 11. Negus's Room Autonomous Pathfinding -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="robotics systems">
-                    <div class="h-44 bg-gradient-to-br from-blue-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-route"></i>
-                            </div>
-                            <p class="font-mono text-xs text-blue-400">Classroom Grid Mapping</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Negus's Room Navigation</h2>
-                                <span class="tag tag-blue">Robotics &amp; Mapping</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Autonomous pathfinding algorithm mapping and navigating complex simulated classroom environments using sensor feedback and dead-reckoning movement routines.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">VEXcode</span>
-                                <span class="tag">C++ / Python</span>
-                                <span class="tag">Pathfinding</span>
-                                <span class="tag">Grid Traversal</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/Negus-s-room" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 12. 3D Modeler -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
-                    <div class="h-44 bg-gradient-to-br from-amber-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-cube"></i>
-                            </div>
-                            <p class="font-mono text-xs text-amber-400">3D Matrix Engine</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">3D Modeler &amp; Wireframe Engine</h2>
-                                <span class="tag tag-amber">Computer Graphics</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Python graphics application implementing 3D vertex projection onto a 2D screen, matrix transformations (rotation, scaling, translation), and wireframe mesh rendering.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Python</span>
-                                <span class="tag">Linear Algebra</span>
-                                <span class="tag">3D Projection</span>
-                                <span class="tag">Graphics</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/3D-Modeler" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 13. Logic Gates Circuit Simulator -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
-                    <div class="h-44 bg-gradient-to-br from-indigo-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-microchip"></i>
-                            </div>
-                            <p class="font-mono text-xs text-indigo-400">Digital Logic Simulation</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Logic Gates Simulator</h2>
-                                <span class="tag tag-blue">Digital Systems</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                An interactive software simulator for boolean algebra and digital logic circuits (AND, OR, NOT, XOR, NAND) validating truth tables and signal propagation.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">Boolean Logic</span>
-                                <span class="tag">Digital Circuits</span>
-                                <span class="tag">Computer Architecture</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="https://github.com/yabdelsa2862-lab/Logic-Gates" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                                <i class="fab fa-github"></i> Repository
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 14. Pac-Man DFD System Architecture -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card" data-category="systems">
-                    <div class="h-44 bg-gradient-to-br from-rose-950/40 to-slate-900 flex items-center justify-center border-b border-white/5">
-                        <div class="text-center">
-                            <div class="w-14 h-14 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto mb-2 text-2xl">
-                                <i class="fas fa-diagram-project"></i>
-                            </div>
-                            <p class="font-mono text-xs text-rose-400">Software Architecture</p>
-                        </div>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">Pac-Man DFD System Architecture</h2>
-                                <span class="tag tag-rose">System Design</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Multi-level Data Flow Diagram (DFD) formalizing the subsystem architecture of Pac-Man: score logging data stores, entity collision comparisons, and ghost AI state transitions.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">System Design</span>
-                                <span class="tag">DFD Specification</span>
-                                <span class="tag">State Machines</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="./assets/DFD.pdf" target="_blank" class="btn btn-primary btn-sm">
-                                <i class="fas fa-file-pdf"></i> View PDF DFD
-                            </a>
-                            <a href="./assets/DFD.pdf" download class="btn btn-secondary btn-sm" onclick="handleDownload(event, 'Pac-Man DFD PDF')">
-                                <i class="fas fa-download"></i> Download PDF
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 15. AI & ML Careers Research -->
-                <div class="card overflow-hidden flex flex-col justify-between project-card group" data-category="ai systems">
-                    <div class="h-44 overflow-hidden bg-slate-900 border-b border-white/5 relative">
-                        <img src="./images/ai-careers.png" alt="AI Careers Presentation" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-0">
-                        <video src="./assets/Careers.mp4" autoplay muted loop playsinline
-                               class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"></video>
-                        <span class="absolute bottom-2 left-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 border border-white/10 text-amber-300">
-                            Hover for video preview
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <h2 class="text-xl font-bold text-white">AI / ML Engineering Career Research</h2>
-                                <span class="tag tag-amber">Technical Research</span>
-                            </div>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                                Research analysis investigating the mathematical foundations, compensation scales, and automated disruption of software &amp; machine learning engineering.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mb-4">
-                                <span class="tag">AI Impact</span>
-                                <span class="tag">Research</span>
-                                <span class="tag">Slide Deck</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
-                            <a href="./assets/Careers.pptx" download class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'AI Careers Presentation (.pptx)')">
-                                <i class="fas fa-download"></i> Download PPTX (5 MB)
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Empty State for Search -->
-            <div id="no-results" class="hidden py-16 text-center text-slate-400">
-                <i class="fas fa-search text-3xl mb-3 text-slate-500"></i>
-                <p class="text-base font-semibold text-white">No projects found</p>
-                <p class="text-sm">Try searching for a different technology, keyword, or clear the filter.</p>
-            </div>
-        </section>
+        </div>
     </main>
 
-    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
-    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-slate-400 flex items-center gap-2">
-                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
-                <span>&copy; 2026 Yousef Abdelsalam</span>
-            </div>
-            <div class="flex items-center gap-5 text-sm text-slate-400">
-                <a href="./about.html" class="hover:text-white transition">About</a>
-                <a href="./Project.html" class="hover:text-white transition">Projects</a>
-                <a href="./html.html" class="hover:text-white transition">Resume</a>
-                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
-            </div>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Yousef Abdelsalam</span>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
         </div>
     </footer>
 
     <script src="assets/js/main.js"></script>
     <script>
-        // ── Real-Time Search & Category Filtering ─────────────────────
-        const searchInput = document.getElementById('project-search');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-        const noResults = document.getElementById('no-results');
-        let currentFilter = 'all';
+        (function () {
+            const search = document.getElementById('project-search');
+            const buttons = document.querySelectorAll('#filters button');
+            const projects = Array.from(document.querySelectorAll('.project'));
+            const current = document.getElementById('current');
+            const earlier = document.getElementById('earlier');
+            const earlierCount = document.getElementById('earlier-count');
+            const empty = document.getElementById('no-results');
+            const earlierTotal = earlier.querySelectorAll('.project').length;
+            let filter = 'all';
 
-        function updateProjectFilter() {
-            const query = searchInput.value.toLowerCase().trim();
-            let visibleCount = 0;
+            document.getElementById('count-all').textContent = projects.length;
 
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category') || '';
-                const text = card.textContent.toLowerCase();
+            function apply() {
+                const q = search.value.toLowerCase().trim();
+                let shownCurrent = 0;
+                let shownEarlier = 0;
 
-                const matchesFilter = (currentFilter === 'all') || category.includes(currentFilter);
-                const matchesQuery = !query || text.includes(query);
+                projects.forEach(function (p) {
+                    const cats = (p.getAttribute('data-category') || '').split(' ');
+                    const ok = (filter === 'all' || cats.indexOf(filter) !== -1) &&
+                               (!q || p.textContent.toLowerCase().indexOf(q) !== -1);
+                    p.hidden = !ok;
+                    if (ok) {
+                        if (earlier.contains(p)) shownEarlier++; else shownCurrent++;
+                    }
+                });
 
-                if (matchesFilter && matchesQuery) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            if (visibleCount === 0) {
-                noResults.classList.remove('hidden');
-            } else {
-                noResults.classList.add('hidden');
+                const narrowed = q !== '' || filter !== 'all';
+                current.hidden = shownCurrent === 0;
+                earlier.hidden = shownEarlier === 0;
+                earlierCount.textContent = narrowed
+                    ? shownEarlier + ' of ' + earlierTotal + ' match'
+                    : earlierTotal + ' projects';
+                if (narrowed && shownEarlier > 0) earlier.open = true;
+                empty.hidden = shownCurrent + shownEarlier > 0;
             }
-        }
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
-                updateProjectFilter();
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+                    btn.setAttribute('aria-pressed', 'true');
+                    filter = btn.getAttribute('data-filter');
+                    apply();
+                });
             });
-        });
 
-        searchInput.addEventListener('input', updateProjectFilter);
+            search.addEventListener('input', apply);
+
+            document.getElementById('clear-filters').addEventListener('click', function () {
+                search.value = '';
+                buttons[0].click();
+            });
+
+            // Open "Earlier work" when arriving on one of its anchors
+            function openForHash() {
+                const target = location.hash && document.getElementById(location.hash.slice(1));
+                if (target && earlier.contains(target)) {
+                    earlier.open = true;
+                    requestAnimationFrame(function () { target.scrollIntoView(); });
+                }
+            }
+            openForHash();
+            window.addEventListener('hashchange', openForHash);
+
+            // Careers video previews on hover
+            document.querySelectorAll('video.hover-play').forEach(function (v) {
+                const host = v.closest('.entry');
+                host.addEventListener('mouseenter', function () { v.play().catch(function () {}); });
+                host.addEventListener('mouseleave', function () { v.pause(); });
+            });
+        })();
     </script>
 </body>
 </html>

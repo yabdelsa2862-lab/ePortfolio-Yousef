@@ -3,78 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pong Arcade | Yousef Abdelsalam</title>
-    <meta name="description" content="In-browser retro Pong arcade game built with HTML5 canvas and JavaScript by Yousef Abdelsalam.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Pong · Yousef Abdelsalam</title>
+    <meta name="description" content="Pong in plain JavaScript on an HTML5 canvas, by Yousef Abdelsalam.">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <style>
-        #pong-canvas {
-            background: #090d16;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: var(--radius-md);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-    </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-    <div class="ambient-bg"></div>
-    <div class="grid-pattern"></div>
-
-    <!-- Navigation Header -->
-    <header class="navbar-container">
-        <nav class="navbar">
-            <a href="./Project.html" class="nav-brand text-sm flex items-center gap-2">
-                <i class="fas fa-arrow-left text-xs text-blue-400"></i>
-                <span>Back to Projects</span>
-            </a>
-            <div class="flex items-center gap-3">
-                <span class="tag tag-blue font-mono">HTML5 Canvas Engine</span>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="./index.html" class="brand">Yousef Abdelsalam</a>
+            <nav class="nav" aria-label="Main">
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+            </nav>
+            <div class="header-actions">
+                <a class="icon-btn" href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><i data-icon="github"></i></a>
+                <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><i data-icon="moon" class="icon-moon"></i><i data-icon="sun" class="icon-sun"></i></button>
+                <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <!-- Main Game Section -->
-    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pt-28 pb-12">
-        <div class="max-w-3xl w-full flex flex-col items-center">
-            
-            <!-- Controls / Header bar -->
-            <div class="w-full flex flex-wrap items-center justify-between gap-4 mb-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-white flex items-center gap-2">
-                        <i class="fas fa-gamepad text-blue-400"></i> Pong Arcade
-                    </h1>
-                    <p class="text-xs text-slate-400 font-mono">Controls: Mouse movement or Arrow Up/Down &middot; First to 7 wins</p>
+    <main>
+        <div class="wrap wrap-narrow">
+            <section class="page-head enter" style="padding-bottom: 0">
+                <a href="./Project.html#pong" class="link"><i data-icon="arrow-left"></i> Projects</a>
+                <div class="game-head" style="margin-top: 24px">
+                    <div>
+                        <p class="eyebrow">JavaScript · HTML5 Canvas</p>
+                        <h1 class="page-title">Pong</h1>
+                    </div>
+                    <div class="game-controls">
+                        <select id="select-difficulty" class="select" aria-label="Computer difficulty">
+                            <option value="easy">Casual</option>
+                            <option value="medium" selected>Standard</option>
+                            <option value="hard">Expert</option>
+                        </select>
+                        <button id="btn-restart" class="btn btn-sm btn-secondary" type="button"><i data-icon="rotate"></i> Restart</button>
+                    </div>
                 </div>
+            </section>
 
-                <div class="flex items-center gap-2">
-                    <button id="btn-restart" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-rotate-right"></i> Restart
-                    </button>
-                    <select id="select-difficulty" class="bg-[#0e131f] border border-white/10 text-xs text-slate-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
-                        <option value="easy">AI: Casual</option>
-                        <option value="medium" selected>AI: Standard</option>
-                        <option value="hard">AI: Expert</option>
-                    </select>
+            <div class="panel game-frame">
+                <canvas id="pong-canvas" width="800" height="500" aria-label="Pong game"></canvas>
+                <div class="game-foot">
+                    <span>Move the mouse over the court, or use <span class="kbd">↑</span> <span class="kbd">↓</span> or <span class="kbd">W</span> <span class="kbd">S</span></span>
+                    <span class="stack">60 fps game loop · no frameworks</span>
                 </div>
             </div>
-
-            <!-- Canvas -->
-            <canvas id="pong-canvas" width="800" height="500"></canvas>
-
-            <!-- Instructions -->
-            <div class="w-full mt-4 p-4 rounded-lg bg-white/[0.02] border border-white/[0.06] text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span>Move your mouse over the canvas to control the left paddle.</span>
-                <span class="font-mono text-blue-400">JavaScript DOM &middot; 60 FPS Loop</span>
-            </div>
-
         </div>
     </main>
 
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Yousef Abdelsalam</span>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
     <script>
         const canvas = document.getElementById('pong-canvas');
         const ctx = canvas.getContext('2d');
@@ -113,6 +114,7 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
             if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
                 playerY = Math.max(0, playerY - 30);
             } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
@@ -192,13 +194,22 @@
             }
         }
 
+        let colors = {};
+        function readColors() {
+            const s = getComputedStyle(document.documentElement);
+            const v = function (n) { return s.getPropertyValue(n).trim(); };
+            colors = { bg: v('--raised'), net: v('--line-strong'), score: v('--text-3'), label: v('--text-2'), player: v('--accent'), ai: v('--text-2'), ball: v('--text') };
+        }
+        readColors();
+        document.addEventListener('themechange', readColors);
+
         function draw() {
             // Clear canvas
-            ctx.fillStyle = '#07090e';
+            ctx.fillStyle = colors.bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // Center Net
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.strokeStyle = colors.net;
             ctx.setLineDash([8, 8]);
             ctx.beginPath();
             ctx.moveTo(canvas.width / 2, 0);
@@ -207,32 +218,32 @@
             ctx.setLineDash([]);
 
             // Scores
-            ctx.font = '600 42px "JetBrains Mono", monospace';
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.textAlign = 'center';
+            ctx.font = '500 40px "IBM Plex Mono", monospace';
+            ctx.fillStyle = colors.score;
             ctx.fillText(playerScore, canvas.width / 4, 60);
             ctx.fillText(aiScore, (3 * canvas.width) / 4, 60);
 
             // Labels
-            ctx.font = '500 12px "Inter", sans-serif';
-            ctx.fillStyle = '#60a5fa';
-            ctx.fillText('YOU', canvas.width / 4, 85);
-            ctx.fillStyle = '#f87171';
-            ctx.fillText('AI', (3 * canvas.width) / 4, 85);
+            ctx.font = '400 13px "IBM Plex Sans", sans-serif';
+            ctx.fillStyle = colors.label;
+            ctx.fillText('You', canvas.width / 4, 84);
+            ctx.fillText('Computer', (3 * canvas.width) / 4, 84);
 
             // Player Paddle
-            ctx.fillStyle = '#3b82f6';
+            ctx.fillStyle = colors.player;
             ctx.beginPath();
             ctx.roundRect(15, playerY, paddleWidth, paddleHeight, 4);
             ctx.fill();
 
             // AI Paddle
-            ctx.fillStyle = '#ef4444';
+            ctx.fillStyle = colors.ai;
             ctx.beginPath();
             ctx.roundRect(canvas.width - paddleWidth - 15, aiY, paddleWidth, paddleHeight, 4);
             ctx.fill();
 
             // Ball
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = colors.ball;
             ctx.beginPath();
             ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
             ctx.fill();

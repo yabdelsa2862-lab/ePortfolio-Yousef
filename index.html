@@ -3,337 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousef Abdelsalam | Software Engineering @ Guelph</title>
-    <meta name="description" content="Software Engineering portfolio of Yousef Abdelsalam at the University of Guelph. Showcasing iOS apps, game engines, AI experiments, and robotics.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Yousef Abdelsalam · Software Engineering, Guelph</title>
+    <meta name="description" content="Yousef Abdelsalam builds iOS apps, game engines and small robots. Software Engineering at the University of Guelph, class of 2028.">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
-    <div class="ambient-bg"></div>
-    <div class="grid-pattern"></div>
-
-    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
-    <header class="navbar-container">
-        <nav class="navbar">
-            <a href="./index.html" class="nav-brand">
-                <span class="text-blue-400">&lt;YA/&gt;</span>
-                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
-            </a>
-
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-
-            <ul class="hidden md:flex nav-links">
-                <li class="nav-item"><a href="./index.html" class="active">Home</a></li>
-                <li class="nav-item"><a href="./about.html">About</a></li>
-                <li class="nav-item"><a href="./Project.html">Projects</a></li>
-                <li class="nav-item"><a href="./html.html">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html">Photography</a></li>
-            </ul>
-
-            <div class="hidden md:flex items-center gap-3">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
-                    <i class="fab fa-github"></i>
-                </a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="./index.html" class="brand">Yousef Abdelsalam</a>
+            <nav class="nav" aria-label="Main">
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+            </nav>
+            <div class="header-actions">
+                <a class="icon-btn" href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><i data-icon="github"></i></a>
+                <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><i data-icon="moon" class="icon-moon"></i><i data-icon="sun" class="icon-sun"></i></button>
+                <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
             </div>
-        </nav>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
-            <ul class="flex flex-col gap-1">
-                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
-                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
-                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
-                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
-                <li class="pt-2 border-t border-white/10 mt-1">
-                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
-                        <i class="fab fa-github"></i> GitHub Profile
-                    </a>
-                </li>
-            </ul>
         </div>
     </header>
 
-    <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
-    <main class="relative z-10 flex-1">
-        <section class="max-w-4xl mx-auto px-6 pt-36 pb-20 text-center">
-            
-            <!-- Guelph Badge -->
-            <div class="mb-6 inline-block">
-                <a href="https://www.uoguelph.ca" target="_blank" class="guelph-badge">
-                    <span class="guelph-indicator"></span>
-                    <span>Incoming Software Engineering @ University of Guelph '28</span>
-                </a>
-            </div>
-
-            <!-- Headline -->
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-                Building software, games, and systems that <span class="text-gradient-blue">solve real problems.</span>
-            </h1>
-
-            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Hey, I'm <strong class="text-white font-semibold">Yousef Abdelsalam</strong>. I build on-device iOS applications, machine learning agents, autonomous robotics routines, and custom game engines.
-            </p>
-
-            <!-- Quick CTAs -->
-            <div class="flex flex-wrap gap-4 justify-center items-center">
-                <a href="./Project.html" class="btn btn-primary">
-                    <i class="fas fa-code"></i> Explore Projects
-                </a>
-                <a href="./html.html" class="btn btn-secondary">
-                    <i class="fas fa-file-lines"></i> View Resume
-                </a>
-                <a href="./about.html" class="btn btn-outline-blue">
-                    <i class="fas fa-user"></i> About Me
-                </a>
-            </div>
-
-            <!-- Highlights / Metrics -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-12 border-t border-white/10 text-left">
-                <div class="p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <div class="text-2xl sm:text-3xl font-bold text-white font-mono">15+</div>
-                    <div class="text-xs text-slate-400 mt-1">Projects Built</div>
-                </div>
-                <div class="p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <div class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono">1st Place</div>
-                    <div class="text-xs text-slate-400 mt-1">Hammer Hacks 2024</div>
-                </div>
-                <div class="p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <div class="text-2xl sm:text-3xl font-bold text-blue-400 font-mono">5+</div>
-                    <div class="text-xs text-slate-400 mt-1">Languages (Py, Swift, C++, Java, JS)</div>
-                </div>
-                <div class="p-4 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <div class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono">18+</div>
-                    <div class="text-xs text-slate-400 mt-1">Photo Captures</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ════════════════════════ FEATURED WORK ════════════════════════ -->
-        <section class="max-w-4xl mx-auto px-6 py-12">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <span class="section-tag mb-1">// Selected Highlights</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Projects</h2>
-                </div>
-                <a href="./Project.html" class="text-sm text-blue-400 hover:text-blue-300 font-medium inline-flex items-center gap-1 transition">
-                    View all projects <i class="fas fa-arrow-right text-xs"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                <!-- DevHub -->
-                <div class="card p-6 reveal flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="tag tag-blue">iOS 26 · SwiftUI · Claude SSE</span>
-                            <span class="text-xs text-slate-400 font-mono">2026</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">DevHub &mdash; iOS 26</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            A native iOS 26 SwiftUI developer workspace with Liquid Glass UI. Integrates real-time Anthropic Claude API streaming (Opus 4.6, Sonnet, Haiku) with adaptive thinking, GitHub REST v3 API, and hardware Keychain security.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="tag">SwiftUI</span>
-                            <span class="tag">iOS 26</span>
-                            <span class="tag">Claude API</span>
-                            <span class="tag">GitHub API</span>
-                            <span class="tag">Liquid Glass</span>
-                        </div>
+    <main>
+        <!-- Hero -->
+        <div class="wrap">
+            <section class="hero">
+                <div class="enter">
+                    <p class="eyebrow">Software Engineering · University of Guelph · class of 2028</p>
+                    <h1 class="display">I build iOS apps, game engines and small robots</h1>
+                    <p class="lede">
+                        I'm Yousef Abdelsalam. Right now that means DevHub, a SwiftUI workspace that streams Claude and talks to GitHub, and Fashionista, a style coach that runs its language model on the phone.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="./Project.html" class="btn btn-primary">See projects <i data-icon="arrow-right"></i></a>
+                        <a href="./html.html" class="btn btn-secondary">Resume</a>
                     </div>
-                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
-                        <a href="./Project.html#devhub" class="btn btn-outline-blue btn-sm">
-                            <i class="fas fa-layer-group"></i> Details &amp; Architecture
+                </div>
+
+                <figure class="hero-figure">
+                    <img src="./images/clawbot.jpg" alt="A VEX V5 clawbot with a red gear and a two-finger claw, sitting on a classroom table" width="2268" height="4032">
+                    <figcaption>
+                        <span>VEX V5 clawbot</span>
+                        <span class="stack">C++ · encoders · ultrasonic</span>
+                    </figcaption>
+                </figure>
+            </section>
+        </div>
+
+        <!-- Current work -->
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-title">Current work</h2>
+                    <a href="./Project.html" class="link">All projects <i data-icon="arrow-right"></i></a>
+                </div>
+
+                <div class="entries">
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">2026 · iOS app</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">DevHub</h3>
+                            <p>A developer workspace for iOS 26, built in SwiftUI with Liquid Glass. It streams Claude responses (Opus 4.6, Sonnet and Haiku) with adaptive thinking, browses repositories through the GitHub REST API and keeps tokens in the Keychain.</p>
+                            <p class="stack">SwiftUI · Claude API · GitHub REST v3 · Keychain</p>
+                            <div class="entry-actions">
+                                <a href="./Project.html#devhub" class="btn btn-sm btn-secondary">Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">2024 · iOS app</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Fashionista</h3>
+                            <p>An on-device style coach. CoreML recognises garments in real time, and a local Gemma 2 2B model running through MediaPipe gives advice without anything leaving the phone.</p>
+                            <p class="stack">Swift · CoreML · Gemma 2 2B · MediaPipe</p>
+                            <div class="entry-actions">
+                                <a href="./Project.html#fashionista" class="btn btn-sm btn-secondary">Details</a>
+                            </div>
+                        </div>
+                        <figure class="entry-thumb">
+                            <img src="./images/Fashionista.JPEG" alt="Fashionista welcome screen with the app icon and a Get Started button" loading="lazy" style="object-position: 50% 40%">
+                        </figure>
+                    </article>
+
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="status status-live">In progress</span>
+                            <span class="stack">iOS app</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Diet Tracker</h3>
+                            <p>A nutrition and macro tracker that keeps every entry on the device with Core Data.</p>
+                            <p class="stack">Swift · SwiftUI · Core Data</p>
+                            <div class="entry-actions">
+                                <a href="https://github.com/yabdelsa2862-lab/Privacy-Policy-DiettrackeriOSAPP" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Privacy policy <i data-icon="arrow-up-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Earlier work -->
+                <details class="disclosure" style="margin-top: 48px">
+                    <summary>
+                        Earlier work <span class="count">13 projects</span>
+                        <i data-icon="chevron-down" class="chev"></i>
+                    </summary>
+                    <div class="log">
+                        <a class="log-row" href="./Project.html#space-shooter">
+                            <span class="log-title"><strong>Space Shooter</strong> · 1st place, Hammer Hacks</span>
+                            <span class="stack">Unity · C# · WebAssembly</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
                         </a>
-                        <span class="text-xs font-mono text-slate-400">
-                            <i class="fas fa-lock text-slate-500"></i> In Progress
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Fashionista -->
-                <div class="card p-6 reveal flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="tag tag-purple">iOS · Swift · On-Device AI</span>
-                            <span class="text-xs text-slate-400 font-mono">2024</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">Fashionista</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            An iOS application integrating CoreML for real-time garment recognition and a local Gemma 2-2B LLM via MediaPipe Tasks GenAI for private, on-device style coaching.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="tag">Swift</span>
-                            <span class="tag">CoreML</span>
-                            <span class="tag">Gemma 2 LLM</span>
-                            <span class="tag">MediaPipe</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
-                        <a href="./Project.html#fashionista" class="btn btn-outline-blue btn-sm">
-                            <i class="fas fa-layer-group"></i> Details &amp; Overview
+                        <a class="log-row" href="./Project.html#ai-snake">
+                            <span class="log-title"><strong>AI Snake</strong></span>
+                            <span class="stack">Python · Deep Q-Learning</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
                         </a>
-                        <span class="text-xs font-mono text-slate-400">
-                            <i class="fas fa-lock text-slate-500"></i> In Progress
-                        </span>
-                    </div>
-                </div>
-
-                <!-- AI Snake (Python & R) -->
-                <div class="card p-6 reveal flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="tag tag-emerald">Machine Learning · RL</span>
-                            <span class="text-xs text-slate-400 font-mono">2024</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">AI Snake Reinforcement Learning</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            Autonomous agents trained to master Snake using Deep Q-Learning algorithms in Python, alongside an R-based implementation evaluating statistical reward functions and survival charts.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="tag">Python</span>
-                            <span class="tag">R</span>
-                            <span class="tag">Q-Learning</span>
-                            <span class="tag">Data Vis</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-                        <a href="https://github.com/yabdelsa2862-lab/AI-Snake-Grd11" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> Python Repo
+                        <a class="log-row" href="./Project.html#ai-snake-r">
+                            <span class="log-title"><strong>AI Snake in R</strong></span>
+                            <span class="stack">R · statistical evaluation</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
                         </a>
-                        <a href="https://github.com/yabdelsa2862-lab/AISNAKE-R" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> R Repo
+                        <a class="log-row" href="./Project.html#clawbot">
+                            <span class="log-title"><strong>Autonomous clawbot</strong></span>
+                            <span class="stack">C++ · Python · VEX V5</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
                         </a>
-                    </div>
-                </div>
-
-                <!-- VEXcode Robotics & Autonomous Navigation -->
-                <div class="card p-6 reveal flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="tag tag-blue">Robotics &amp; Embedded</span>
-                            <span class="text-xs text-slate-400 font-mono">2024</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">VEXcode Autonomous Clawbot &amp; Pathfinding</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            Hardware sensor integration in C++ and Python utilizing ultrasonic rangefinders, optical shaft encoders, and bumper switches for autonomous obstacle mapping and object manipulation.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="tag">C++</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">VEX V5</span>
-                            <span class="tag">Pathfinding</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-                        <a href="https://github.com/yabdelsa2862-lab/VEXcode-Project-Clawbot" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> Clawbot Repo
+                        <a class="log-row" href="./Project.html#negus">
+                            <span class="log-title"><strong>Negus's Room navigation</strong></span>
+                            <span class="stack">VEXcode · pathfinding</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
                         </a>
-                        <a href="https://github.com/yabdelsa2862-lab/Negus-s-room" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> Grid Mapping
+                        <a class="log-row" href="./Project.html#modeler">
+                            <span class="log-title"><strong>3D modeler</strong></span>
+                            <span class="stack">Python · linear algebra</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#logic-gates">
+                            <span class="log-title"><strong>Logic gates simulator</strong></span>
+                            <span class="stack">Boolean logic · circuits</span>
+                            <span class="log-year">2024</span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#bowling">
+                            <span class="log-title"><strong>3D bowling</strong></span>
+                            <span class="stack">Unity · C# · rigid-body physics</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#pong">
+                            <span class="log-title"><strong>Pong</strong> · playable here</span>
+                            <span class="stack">JavaScript · Canvas</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#platformer">
+                            <span class="log-title"><strong>Platformer engine</strong></span>
+                            <span class="stack">Python · Pygame</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#flappy">
+                            <span class="log-title"><strong>Flappy Bird clone</strong></span>
+                            <span class="stack">Python · Pygame</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#pacman-dfd">
+                            <span class="log-title"><strong>Pac-Man data flow diagrams</strong></span>
+                            <span class="stack">System design · DFD</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
+                        </a>
+                        <a class="log-row" href="./Project.html#careers">
+                            <span class="log-title"><strong>AI and ML careers research</strong></span>
+                            <span class="stack">Research · slide deck</span>
+                            <span class="log-year"></span>
+                            <i data-icon="arrow-right"></i>
                         </a>
                     </div>
-                </div>
-
-                <!-- 3D Modeler & Logic Gates -->
-                <div class="card p-6 reveal flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="tag tag-amber">Systems &amp; Math</span>
-                            <span class="text-xs text-slate-400 font-mono">2024</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-2">3D Modeler &amp; Digital Logic Engine</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                            A Python 3D mesh rendering engine using linear algebra transformation matrices, paired with a digital circuit simulator evaluating boolean algebra logic gates in real time.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="tag">Python</span>
-                            <span class="tag">3D Math</span>
-                            <span class="tag">Boolean Circuits</span>
-                            <span class="tag">Simulation</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-white/5">
-                        <a href="https://github.com/yabdelsa2862-lab/3D-Modeler" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> 3D Engine
-                        </a>
-                        <a href="https://github.com/yabdelsa2862-lab/Logic-Gates" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
-                            <i class="fab fa-github"></i> Logic Gates
-                        </a>
-                    </div>
-                </div>
-
+                </details>
             </div>
         </section>
 
-        <!-- ════════════════════════ EXPLORE SECTIONS ════════════════════════ -->
-        <section class="max-w-4xl mx-auto px-6 py-12">
-            <div class="divider mb-12"></div>
-            <div class="text-center mb-10">
-                <span class="section-tag mb-2">// Navigation</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Explore My Portfolio</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                
-                <a href="./Project.html" class="card p-5 block group text-decoration-none">
-                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3 group-hover:bg-blue-500/20 transition">
-                        <i class="fas fa-cubes"></i>
+        <!-- Photography -->
+        <section class="section">
+            <div class="wrap">
+                <div class="split">
+                    <figure class="photo-feature">
+                        <img src="./images/image6.jpg" alt="A white Volkswagen GTI with red wheels driving toward the camera on a city street" loading="lazy" width="1537" height="2305">
+                    </figure>
+                    <div>
+                        <p class="eyebrow">Photography</p>
+                        <h2 class="page-title" style="margin-top: 12px">Off the keyboard</h2>
+                        <p class="lede" style="margin-top: 16px">
+                            Outside software I photograph cars, street motion, nature and portraits. It trains the same eye for composition and detail that interface work needs.
+                        </p>
+                        <div class="link-list">
+                            <a href="./Photos.html" class="btn btn-secondary">See the gallery <i data-icon="arrow-right"></i></a>
+                            <a href="./about.html" class="btn btn-secondary">About me</a>
+                        </div>
                     </div>
-                    <h3 class="text-base font-bold text-white group-hover:text-blue-400 transition mb-1">Projects</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Filterable directory of all 15+ GitHub repositories and builds.</p>
-                </a>
-
-                <a href="./about.html" class="card p-5 block group text-decoration-none">
-                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3 group-hover:bg-indigo-500/20 transition">
-                        <i class="fas fa-user-gear"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white group-hover:text-indigo-400 transition mb-1">About Me</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Background, tech competencies, and engineering journey.</p>
-                </a>
-
-                <a href="./html.html" class="card p-5 block group text-decoration-none">
-                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 group-hover:bg-emerald-500/20 transition">
-                        <i class="fas fa-file-lines"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition mb-1">Resume</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Academic timeline, credentials, and PDF download.</p>
-                </a>
-
-                <a href="./Photos.html" class="card p-5 block group text-decoration-none">
-                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center mb-3 group-hover:bg-purple-500/20 transition">
-                        <i class="fas fa-camera"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white group-hover:text-purple-400 transition mb-1">Photography</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Creative gallery capturing automotive, portraits, and nature.</p>
-                </a>
-
+                </div>
             </div>
         </section>
-
     </main>
 
-    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
-    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-slate-400 flex items-center gap-2">
-                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
-                <span>&copy; 2026 Yousef Abdelsalam</span>
-            </div>
-            <div class="flex items-center gap-5 text-sm text-slate-400">
-                <a href="./about.html" class="hover:text-white transition">About</a>
-                <a href="./Project.html" class="hover:text-white transition">Projects</a>
-                <a href="./html.html" class="hover:text-white transition">Resume</a>
-                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
-            </div>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Yousef Abdelsalam</span>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
         </div>
     </footer>
 

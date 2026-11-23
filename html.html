@@ -3,174 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume | Yousef Abdelsalam · Software Engineering</title>
-    <meta name="description" content="Resume and academic credentials of Yousef Abdelsalam, Software Engineering student at the University of Guelph.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Resume · Yousef Abdelsalam</title>
+    <meta name="description" content="Resume of Yousef Abdelsalam: education, awards and technical experience.">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
 
-    <div class="ambient-bg"></div>
-    <div class="grid-pattern"></div>
-
-    <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
-    <header class="navbar-container">
-        <nav class="navbar">
-            <a href="./index.html" class="nav-brand">
-                <span class="text-blue-400">&lt;YA/&gt;</span>
-                <span class="text-sm font-semibold tracking-tight text-white/90">Yousef Abdelsalam</span>
-            </a>
-
-            <button id="nav-toggle" class="md:hidden p-2 text-white/70 hover:text-white" aria-label="Toggle menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-
-            <ul class="hidden md:flex nav-links">
-                <li class="nav-item"><a href="./index.html">Home</a></li>
-                <li class="nav-item"><a href="./about.html">About</a></li>
-                <li class="nav-item"><a href="./Project.html">Projects</a></li>
-                <li class="nav-item"><a href="./html.html" class="active">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html">Photography</a></li>
-            </ul>
-
-            <div class="hidden md:flex items-center gap-3">
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="text-white/60 hover:text-white transition text-lg p-1" title="GitHub Profile">
-                    <i class="fab fa-github"></i>
-                </a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="./index.html" class="brand">Yousef Abdelsalam</a>
+            <nav class="nav" aria-label="Main">
+                <a href="./index.html">Home</a>
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+            </nav>
+            <div class="header-actions">
+                <a class="icon-btn" href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub"><i data-icon="github"></i></a>
+                <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><i data-icon="moon" class="icon-moon"></i><i data-icon="sun" class="icon-sun"></i></button>
+                <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
             </div>
-        </nav>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden mt-2 max-w-[1000px] mx-auto bg-[#0a0d14]/95 border border-white/10 rounded-xl p-4 backdrop-blur-xl">
-            <ul class="flex flex-col gap-1">
-                <li class="nav-item"><a href="./index.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Home</a></li>
-                <li class="nav-item"><a href="./about.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">About</a></li>
-                <li class="nav-item"><a href="./Project.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Projects</a></li>
-                <li class="nav-item"><a href="./html.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Resume</a></li>
-                <li class="nav-item"><a href="./Photos.html" class="block px-3 py-2 rounded-lg text-white/80 hover:bg-white/5">Photography</a></li>
-                <li class="pt-2 border-t border-white/10 mt-1">
-                    <a href="https://github.com/yabdelsa2862-lab" target="_blank" class="flex items-center gap-2 px-3 py-2 text-white/70 hover:text-white">
-                        <i class="fab fa-github"></i> GitHub Profile
-                    </a>
-                </li>
-            </ul>
         </div>
     </header>
 
-    <!-- ════════════════════════════════ HEADER & ACTIONS ════════════════════════════════ -->
-    <main class="relative z-10 flex-1">
-        <section class="max-w-4xl mx-auto px-6 pt-36 pb-8">
-            <div class="mb-3">
-                <span class="section-tag">// Curriculum Vitae</span>
-            </div>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-                Resume &amp; Credentials
-            </h1>
-            <p class="text-slate-400 text-base max-w-2xl mb-8">
-                An overview of my academic foundation, software engineering achievements, hackathon awards, and technical competencies.
-            </p>
+    <main>
+        <div class="wrap wrap-narrow">
+            <section class="page-head enter">
+                <p class="eyebrow">Resume</p>
+                <h1 class="page-title">Education and experience</h1>
+                <p class="lede">The short version is below. The full resume is a one-page PDF.</p>
+            </section>
 
-            <!-- Quick Action Buttons -->
-            <div class="flex flex-wrap gap-3 items-center justify-between p-4 card mb-10">
-                <div class="flex items-center gap-2 text-sm text-slate-300">
-                    <i class="fas fa-file-pdf text-red-400 text-lg"></i>
-                    <span class="font-medium text-white">Yousef Resume.pdf</span>
-                    <span class="text-xs text-slate-500 font-mono">(182 KB)</span>
-                </div>
-                <div class="flex gap-2">
-                    <a href="Yousef Resume .pdf" download class="btn btn-emerald btn-sm" onclick="handleDownload(event, 'Yousef Resume PDF')">
-                        <i class="fas fa-download"></i> Download PDF
-                    </a>
-                    <a href="Yousef Resume .pdf" target="_blank" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-arrow-up-right-from-square"></i> Open in New Tab
-                    </a>
-                </div>
+            <div class="panel file-row">
+                <span class="file-name"><i data-icon="file"></i> Yousef Resume.pdf <span class="stack">182 KB</span></span>
+                <span style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <a href="Yousef Resume .pdf" download class="btn btn-sm btn-primary" onclick="handleDownload(event, 'resume PDF')"><i data-icon="download"></i> Download</a>
+                    <a href="Yousef Resume .pdf" target="_blank" class="btn btn-sm btn-secondary">Open <i data-icon="arrow-up-right"></i></a>
+                </span>
             </div>
 
-            <!-- ════════════════ EDUCATION & AWARDS TIMELINE ════════════════ -->
-            <div class="mb-12">
-                <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                    <i class="fas fa-graduation-cap text-blue-400"></i> Education &amp; Experience
-                </h2>
-
-                <div class="space-y-4">
-                    
-                    <!-- University of Guelph -->
-                    <div class="card p-5 border-l-4 border-l-amber-500">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                            <h3 class="text-base font-bold text-white">University of Guelph</h3>
-                            <span class="tag tag-amber">2024 &ndash; 2028</span>
+            <section class="section" style="padding-bottom: 0">
+                <div class="entries">
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="stack num">2024 – 2028</span>
                         </div>
-                        <p class="text-sm font-medium text-blue-400 mb-2">Bachelor of Software Engineering (Candidate)</p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Focusing on software systems architecture, object-oriented design, algorithm analysis, low-level systems programming, and modern software engineering lifecycles.
-                        </p>
-                    </div>
-
-                    <!-- Hammer Hacks -->
-                    <div class="card p-5 border-l-4 border-l-emerald-500">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                            <h3 class="text-base font-bold text-white">Hammer Hacks 2024 &mdash; 1st Place Winner</h3>
-                            <span class="tag tag-emerald">Championship</span>
+                        <div class="entry-body">
+                            <h3 class="entry-title">University of Guelph</h3>
+                            <p class="entry-sub">Bachelor of Software Engineering, candidate</p>
+                            <p>Software architecture, object-oriented design, algorithm analysis, low-level systems programming and the software engineering lifecycle.</p>
                         </div>
-                        <p class="text-sm font-medium text-emerald-400 mb-2">Hackathon Team Lead &amp; Developer</p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Designed and engineered a complete 2D arcade physics game within a 24-hour sprint. Implemented game mechanics, collision boundaries, and scoring loops under strict hackathon deadlines.
-                        </p>
-                    </div>
+                    </article>
 
-                    <!-- Secondary School -->
-                    <div class="card p-5 border-l-4 border-l-blue-500">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                            <h3 class="text-base font-bold text-white">Secondary School &mdash; Computer Science &amp; Robotics</h3>
-                            <span class="tag tag-blue">Honors</span>
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="stack num">2024</span>
+                            <span class="status status-live">1st place</span>
                         </div>
-                        <p class="text-sm font-medium text-slate-300 mb-2">Grade 11 &amp; 12 Honors</p>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Coursework in Computer Science (ICS3U/ICS4U), mathematics, physics, and robotics. Built autonomous clawbot routines in C++/Python with sensor integration and pathfinding logic.
-                        </p>
-                    </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Hammer Hacks 2024</h3>
+                            <p class="entry-sub">Team lead and developer</p>
+                            <p>Designed and built a complete arcade physics game in a 24-hour sprint: game mechanics, collision boundaries and scoring loops.</p>
+                        </div>
+                    </article>
 
+                    <article class="entry">
+                        <div class="entry-meta">
+                            <span class="stack">Grades 11 and 12</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3 class="entry-title">Secondary school, computer science and robotics</h3>
+                            <p class="entry-sub">Honours</p>
+                            <p>Computer Science (ICS3U and ICS4U), mathematics, physics and robotics. Wrote autonomous clawbot routines in C++ and Python with sensor integration and pathfinding.</p>
+                        </div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
-            <!-- ════════════════ PDF EMBED VIEWER ════════════════ -->
-            <div>
-                <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fas fa-eye text-blue-400"></i> Interactive PDF Document
-                </h2>
-                <div class="card overflow-hidden p-1 bg-slate-950">
-                    <iframe src="Yousef Resume .pdf" class="w-full h-[650px] rounded border-0" title="Yousef Abdelsalam Resume">
-                        <div class="p-8 text-center text-slate-400">
-                            <p class="mb-4">Inline PDF preview is not supported on your mobile device.</p>
-                            <a href="Yousef Resume .pdf" download class="btn btn-primary btn-sm">
-                                <i class="fas fa-download"></i> Download Resume PDF
-                            </a>
-                        </div>
-                    </iframe>
+            <section class="section">
+                <h2 class="section-title" style="margin-bottom: 20px">Full resume</h2>
+                <div class="panel pdf-frame">
+                    <iframe src="Yousef Resume .pdf" title="Yousef Abdelsalam resume (PDF)"></iframe>
                 </div>
-            </div>
-
-        </section>
+                <p class="muted" style="font-size: 14px; margin-top: 12px">
+                    If the preview doesn't load on your device, <a href="Yousef Resume .pdf" download class="text-link">download the PDF</a>.
+                </p>
+            </section>
+        </div>
     </main>
 
-    <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
-    <footer class="relative z-10 border-t border-white/5 py-8 px-6 mt-16 bg-[#07090e]">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-slate-400 flex items-center gap-2">
-                <span class="font-mono text-blue-400 font-semibold">&lt;YA/&gt;</span>
-                <span>&copy; 2026 Yousef Abdelsalam</span>
-            </div>
-            <div class="flex items-center gap-5 text-sm text-slate-400">
-                <a href="./about.html" class="hover:text-white transition">About</a>
-                <a href="./Project.html" class="hover:text-white transition">Projects</a>
-                <a href="./html.html" class="hover:text-white transition">Resume</a>
-                <a href="./Photos.html" class="hover:text-white transition">Photography</a>
-                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer" class="hover:text-white transition"><i class="fab fa-github"></i></a>
-            </div>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Yousef Abdelsalam</span>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="./about.html">About</a>
+                <a href="./Project.html">Projects</a>
+                <a href="./html.html">Resume</a>
+                <a href="./Photos.html">Photography</a>
+                <a href="https://github.com/yabdelsa2862-lab" target="_blank" rel="noreferrer">GitHub</a>
+            </nav>
         </div>
     </footer>
 
