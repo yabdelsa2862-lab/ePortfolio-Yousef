@@ -200,6 +200,8 @@ i[data-icon] { display: inline-flex; font-style: normal; }
     gap: 4px;
 }
 
+.icon-discord { fill: currentColor; stroke: none; }
+
 .icon-btn {
     width: 32px;
     height: 32px;
